@@ -12,4 +12,6 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 
 | File | Covers | State |
 |---|---|---|
-| <text.md> | <encoding, control codes, pointer tables> | <verified / partly guessed> |
+| `disc.md` | disc layout, file formats, audio, debug menu, prior patches | verified from the dump; debug menu use is a guess |
+| `text.md` | EXE text: encoding, font, records, draw path, free space, plan | static analysis; nothing run in-game yet |
+| `graphics.md` | every Japanese element drawn as graphics | static sweep of all TIMs and movies; on-screen use not yet toured |
