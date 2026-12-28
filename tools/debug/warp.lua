@@ -175,6 +175,21 @@ local function dump_staff()
   end
 end
 
+-- ROLL_DUMP=1 (tests/test_viewer.py): once the game has uploaded the 14 credit rows, log every staff sprite, the
+-- bytes it samples (row v/16 is the string of credit record v/16) and the roll's x positions, then stop.
+local function dump_roll()
+  for sprite = 1, 24 do
+    local a = SPRITES + 28 * (sprite - 1)
+    local w, u, v = u16(a), get(a + 6), get(a + 7)
+    local text = u32(STRINGS.credits[1] + math.floor(v / 16) * 20 + 16) + math.floor(u / 8)
+    local hex = {}
+    for i = 0, math.floor(w / 8) - 1 do hex[#hex + 1] = string.format("%02x", get(text + i)) end
+    L.log(string.format("SPRITE %d %d %d %d %d %d %d %d %s", sprite, w, u16(a + 2), u16(a + 4), u, v,
+                        u16(a + 8), u16(a + 10), table.concat(hex)))
+  end
+  for i = 0, 55 do L.log(string.format("ROLL %d %d %d", i, get(ROLL_IDS + i), u16(ROLL_X + 4 * i))) end
+end
+
 local S = SCENE ~= nil and SCENE ~= "" and SCENES[SCENE] or nil
 if SCENE ~= nil and SCENE ~= "" and not S then error("warp.lua: no scene " .. tostring(SCENE)) end
 
@@ -211,7 +226,9 @@ local function patch_strings()
   local addr = string_addr(STR)
   local addrs = box(addr, t == STRINGS.config and 26 or 32)
   for i = 0, t[2] - 1 do set32(t[1] + i * 20 + 16, addrs[i % #addrs + 1]) end
-  if t == STRINGS.credits and addrs[1] ~= addr then roll_shows(addrs) end
+  -- The packed sprites sample other parts of the rows, so point them at this box whatever its address
+  -- (string 16 lives where the first buffer does).
+  if t == STRINGS.credits and packed() then roll_shows(addrs) end
   L.log(string.format("STRING %d at %08x", STR, addr))
 end
 
@@ -250,6 +267,12 @@ if S then
       enter("stage")
     end
   end)
+  if ROLL_DUMP then
+    local dumped = false
+    L.on_exec(0x800B03AC, function()
+      if not dumped then dumped = true; dump_roll(); L.stop() end
+    end)
+  end
   -- dispatcher, after the jump table load: replace the handler with an arbitrary function
   L.on_exec(0x80013640, function()
     if S.fn and entered and not S.called then

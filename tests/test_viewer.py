@@ -41,9 +41,9 @@ def cue_for(tmp_path, edit):
     return path
 
 
-def test_english_shows_all_24_names(tmp_path):
+def test_english_shows_all_24_names(tmp_path, english_cue):
     lines = lettering.english()
-    slots = shown(tmp_path, cue_for(tmp_path, build.english))
+    slots = shown(tmp_path, english_cue)
     seen = 0
     for (key, fields), boxes in zip(lettering.STAFF.items(), slots, strict=True):
         names = [name.replace("○", "`") for name in lines[key]]
@@ -55,6 +55,63 @@ def test_english_shows_all_24_names(tmp_path):
             assert text == names, key
         seen += len(names)
     assert seen == 24
+
+
+def roll(tmp_path, cue, *variables):
+    """What the credit roll samples once its rows are uploaded: {sprite: (w, h, page, u, v, cx, cy, text)} and
+    [(sprite, x)] for its 56 entries."""
+    out = tmp_path / "run"
+    args = [arg for var in ("SCENE='credits'", "ROLL_DUMP=1", *variables) for arg in ("--var", var)]
+    result = subprocess.run(
+        [sys.executable, "-X", "utf8", ROOT / "tools/skill.py", "emu.py", cue, "--out", out,
+         "--script", "tools/debug/warp.lua", *args, "--debugger", "--frames", "14000"],
+        cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+    assert result.returncode == 0, result.stdout + result.stderr
+    sprites, entries = {}, []
+    for line in (out / "log.txt").read_text(encoding="utf-8").splitlines():
+        if "SPRITE " in line:
+            words = line.partition("SPRITE ")[2].split()
+            sprites[int(words[0])] = (*map(int, words[1:8]), bytes.fromhex(words[8]).decode("ascii"))
+        elif "ROLL " in line:
+            entries.append(tuple(map(int, line.partition("ROLL ")[2].split()))[1:])
+    assert sorted(sprites) == list(range(1, 25)) and len(entries) == 56, result.stdout
+    return sprites, entries
+
+
+@pytest.fixture(scope="module")
+def english_cue(tmp_path_factory):
+    return cue_for(tmp_path_factory.mktemp("viewer"), build.english)
+
+
+def viewer_texts(number):
+    """What sprites 1-24 should show for --var STR=16 (both names in turn, or one with FIELD) and STR=38."""
+    lines = lettering.english()
+    pair, message = lines["242C"], lines["2B78"][0].rstrip()
+    return {"16": [pair[i % 2] for i in range(24)], "16a": [pair[0]] * 24, "16b": [pair[1]] * 24,
+            "38": [message] * 24}[number]
+
+
+@pytest.mark.parametrize("case, variables", [
+    ("roll", ()), ("16", ("STR=16",)), ("16a", ("STR=16", "FIELD=1")), ("16b", ("STR=16", "FIELD=2")),
+    ("38", ("STR=38",)),
+])
+def test_english_credit_sprites(tmp_path, english_cue, case, variables):
+    if case == "roll":  # the control: every sprite shows its own name
+        lines = lettering.english()
+        names = {sprite: name for key, parts in lettering.STAFF.items()
+                 for (sprite, _), name in zip(parts, lines[key], strict=True)}
+        texts = [names[sprite].replace("○", "`") for sprite in range(1, 25)]
+    else:
+        texts = viewer_texts(case)
+        if case == "38":
+            assert len(texts[0]) == 30  # as wide as any line the viewer has
+    sprites, entries = roll(tmp_path, english_cue, *variables)
+    for sprite, text in enumerate(texts, 1):
+        w, h, page, u, v, cx, cy, shows = sprites[sprite]
+        assert (w, h, page, cx, cy) == (8 * len(text), 16, 30, 0, 485), sprite
+        assert u % 8 == 0 and v % 16 == 0 and u + w <= 256 and v < 14 * 16, sprite
+        assert shows == text, sprite
+    assert all(x == (320 - sprites[sprite][0]) // 2 for sprite, x in entries if sprite in sprites)
 
 
 @pytest.mark.parametrize("name", ["retail", "marker"])
