@@ -17,6 +17,11 @@ Updated at the end of every session. Keep it to what the next session needs; his
   texture rows. `tests/test_english.py` checks that nothing else on the disc changed (`tools/allowed.txt`) and that
   the lines fit their boxes. All 27 warp scenes boot on the English build (`work/states/` is from it now), and all
   24 names were pixel-matched on the credit roll.
+  The phase 7 review's three Important findings are fixed: the string viewer finds the packed staff names; every EXE
+  write is logged and checked by `romdiff.py --writes`, apart from the tightened `tools/allowed.txt`; and
+  `tools/scan.py` runs `jp_left.py` on the English and marker executables (0 hits, no exceptions needed).
+  Its three Minor findings are open: the width test skips when a proof shot is missing, the packed sprite test
+  divides U and V, and no test checks for branches into the hook (the retail bytes at both sites are now pinned).
 - **Next:** phase 8. Set its check to `python -X utf8 tools/skill.py qa_gate.py check work/qa/manifest.tsv
   work/qa/verdicts`, tour the scenes, dialogue crops at `--zoom 2`, visual-QA verdicts from codex (`review_agent.py`),
   stress saves, `textcover.py`.

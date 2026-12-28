@@ -12,15 +12,23 @@ import build
 import disc
 import gfx
 import lettering
+import scan
+from extract import BANKS, SLOT_BYTES
 
 SECTOR = 2352
 
 
 @pytest.fixture(scope="module")
-def built(tmp_path_factory):
+def build_result(tmp_path_factory):
     path = tmp_path_factory.mktemp("english") / "track1.bin"
-    build.build_track1(path, build.english)
-    return path
+    writes = []
+    build.build_track1(path, lambda tree: writes.extend(build.english(tree)))
+    return path, writes
+
+
+@pytest.fixture(scope="module")
+def built(build_result):
+    return build_result[0]
 
 
 def test_only_the_patched_files_change(built):
@@ -42,15 +50,44 @@ def test_only_the_patched_files_change(built):
     assert not changed
 
 
-def test_exe_writes_stay_in_the_allowed_ranges(built, tmp_path):
-    old, new = tmp_path / "old.exe", tmp_path / "new.exe"
+def romdiff(tmp_path, new_exe, writes):
+    """The two gates, run apart so neither can authorise a byte for the other: {name: CompletedProcess}."""
+    old, new, log = tmp_path / "old.exe", tmp_path / "new.exe", tmp_path / "writes.txt"
     old.write_bytes(disc.read(disc.EXE))
-    new.write_bytes(disc.read(disc.EXE, built))
+    new.write_bytes(new_exe)
+    lettering.write_log(log, writes)
     ranges = [line.split()[0] for line in (ROOT / "tools/allowed.txt").read_text(encoding="utf-8").splitlines()
               if line and not line.startswith("#")]
-    result = subprocess.run([sys.executable, ROOT / "tools/romdiff.py", old, new, *ranges],
-                            capture_output=True, text=True)
-    assert result.returncode == 0, result.stdout + result.stderr
+    return {name: subprocess.run([sys.executable, ROOT / "tools/romdiff.py", old, new, *args],
+                                 capture_output=True, text=True)
+            for name, args in (("ranges", ranges), ("writes", ["--writes", log]))}
+
+
+def test_exe_writes_stay_in_the_allowed_ranges(build_result, tmp_path):
+    built, writes = build_result
+    for name, result in romdiff(tmp_path, disc.read(disc.EXE, built), writes).items():
+        assert result.returncode == 0, name + result.stdout + result.stderr
+
+
+# A string terminator, a scroll tick, and a descriptor byte past the 12 the build writes.
+@pytest.mark.parametrize("offset", [0x16E4, 0x273C, 0xDF770])
+def test_a_stray_write_fails_both_gates(build_result, tmp_path, offset):
+    built, writes = build_result
+    exe = bytearray(disc.read(disc.EXE, built))
+    exe[offset] ^= 1
+    for name, result in romdiff(tmp_path, exe, writes).items():
+        assert result.returncode == 1, name
+
+
+def test_every_slot_keeps_its_terminator(built):
+    exe = disc.read(disc.EXE, built)
+    slots = [pos for start, end, _ in BANKS.values() for pos in range(start, end, SLOT_BYTES)]
+    assert len(slots) == 47
+    assert not [hex(pos) for pos in slots if exe[pos + 32:pos + SLOT_BYTES] != bytes(4)]
+
+
+def test_no_japanese_left_in_the_text(built, tmp_path):
+    scan.check(disc.read(disc.EXE, built), tmp_path)
 
 
 def test_every_line_is_on_the_disc(built):

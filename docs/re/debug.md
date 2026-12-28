@@ -13,6 +13,12 @@ The run stops itself once the screen has settled. No save editor is needed: the 
 `--var STR=n` shows string n (0-46) in the box of that scene's table (`config`, `credits`, `save_done`, `load`).
 `--var CHAR=1|2` picks the bunny or robot on the way through player select.
 
+IDs 16-29 are the staff strings. The English build packs their names into other rows, so there the viewer reads each
+name through its sprite descriptor (RAM 0x800EEF64). Two names that do not fit one box alternate between its records
+(config rows, credit roll); `--var FIELD=1|2` picks one, and picks the one shown in the single-line card window.
+The retail and marker discs keep the slot's own row. `tests/test_viewer.py` checks all three (`--var STAFF_DUMP=1`
+logs what each staff string shows).
+
 ## Game state (verified by the warps)
 
 | RAM | What |

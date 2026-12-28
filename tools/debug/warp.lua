@@ -80,6 +80,101 @@ local function string_addr(id)
   return list[id + 1] or error("warp.lua: no string " .. id)
 end
 
+-- Staff names. The English build packs them into any texture row, so a slot's 32 bytes are not its two names:
+-- read each name through its sprite descriptor. { sprite, retail cells } per slot, as STAFF in tools/lettering.py.
+local STAFF_BASE, SPRITES, ROLL_X, ROLL_IDS = 0x80011C2C, 0x800EEF64, 0x80011F3E, 0x80012020
+local STAFF = {
+  { { 1, 16 }, { 2, 16 } }, { { 3, 16 }, { 4, 16 } }, { { 7, 18 }, { 8, 14 } }, { { 10, 32 } },
+  { { 12, 16 }, { 13, 16 } }, { { 16, 32 } }, { { 18, 16 }, { 9, 16 } }, { { 20, 16 }, { 19, 16 } },
+  { { 22, 18 }, { 23, 14 } }, { { 5, 16 }, { 6, 16 } }, { { 24, 16 }, { 11, 16 } }, { { 15, 16 }, { 17, 16 } },
+  { { 21, 32 } }, { { 14, 32 } },
+}
+local function u16(a) return get(a) + get(a + 1) * 256 end
+local function set16(a, v) set(a, v % 256); set(a + 1, math.floor(v / 256)) end
+
+-- False for the retail and marker layouts, where each name sits in its own slot's row.
+local function packed()
+  for slot, fields in ipairs(STAFF) do
+    local x = 0
+    for _, f in ipairs(fields) do
+      local a = SPRITES + 28 * (f[1] - 1)
+      if u16(a + 10) == 511 then return false end -- the retail descriptors
+      if get(a + 7) ~= (slot - 1) * 16 or get(a + 6) ~= x or u16(a) ~= f[2] * 8 then return true end
+      x = x + f[2] * 8
+    end
+  end
+  return false
+end
+
+local names -- read once, before any row is reused as a buffer
+local function read_names()
+  if names then return end
+  names = {}
+  for slot, fields in ipairs(STAFF) do
+    names[slot] = {}
+    for i, f in ipairs(fields) do
+      local a = SPRITES + 28 * (f[1] - 1)
+      local row, chars = STAFF_BASE + get(a + 7) / 16 * 36 + get(a + 6) / 8, {}
+      for j = 0, u16(a) / 8 - 1 do chars[#chars + 1] = string.char(get(row + j)) end
+      names[slot][i] = table.concat(chars)
+    end
+  end
+end
+
+local buffers = 0 -- the staff rows, reused to hold what the box shows
+local function buffer(text)
+  local a = STAFF_BASE + buffers * 36
+  buffers = buffers + 1
+  for i = 0, 31 do set(a + i, i < #text and text:byte(i + 1) or 32) end
+  return a
+end
+
+-- The addresses that show the string at addr in a box of `cells` characters. A staff pair too long for one box
+-- gets one address per name (--var FIELD=1|2 picks one).
+local function box(addr, cells)
+  local slot = (addr - STAFF_BASE) / 36 + 1
+  if not STAFF[slot] or not packed() then return { addr } end
+  read_names()
+  local parts = names[slot]
+  if FIELD then return { buffer(parts[FIELD] or parts[1]) } end
+  local joined = table.concat(parts, "  ")
+  if #joined > cells then joined = table.concat(parts, " ") end
+  if #joined <= cells then return { buffer(joined) } end
+  local out = {}
+  for i, part in ipairs(parts) do out[i] = buffer(part) end
+  return out
+end
+
+-- The credit roll samples its rows through the sprites: make every name sprite show one of the box's rows.
+local function roll_shows(addrs)
+  local widths = {}
+  for sprite = 1, 24 do
+    local a, row = SPRITES + 28 * (sprite - 1), (sprite - 1) % #addrs
+    local len = 32
+    while len > 1 and get(addrs[row + 1] + len - 1) == 32 do len = len - 1 end
+    widths[sprite] = len * 8
+    set16(a, len * 8); set(a + 6, 0); set(a + 7, row * 16)
+  end
+  for i = 0, 55 do
+    local w = widths[get(ROLL_IDS + i)]
+    if w then set16(ROLL_X + 4 * i, math.floor((320 - w) / 2)) end
+  end
+end
+
+-- STAFF_DUMP=1 (tests/test_viewer.py): log what the viewer shows for each of the 14 staff strings, then stop.
+local function dump_staff()
+  for slot = 1, #STAFF do
+    buffers = 0
+    local out = {}
+    for _, a in ipairs(box(STAFF_BASE + (slot - 1) * 36, 32)) do
+      local hex = {}
+      for i = 0, 31 do hex[#hex + 1] = string.format("%02x", get(a + i)) end
+      out[#out + 1] = string.format("%08x:%s", a, table.concat(hex))
+    end
+    L.log("STAFF " .. slot .. " " .. table.concat(out, " "))
+  end
+end
+
 local S = SCENE ~= nil and SCENE ~= "" and SCENES[SCENE] or nil
 if SCENE ~= nil and SCENE ~= "" and not S then error("warp.lua: no scene " .. tostring(SCENE)) end
 
@@ -97,7 +192,7 @@ local function patch_strings()
     local addr = config and 0x80011104 + 11 * 20 or 0x800124BC + 20
     local n = config and 4 or 3
     local sources = {}
-    for i = 1, n do sources[i] = string_addr(PAGE + i - 1) end
+    for i = 1, n do sources[i] = box(string_addr(PAGE + i - 1), config and 26 or 32)[1] end
     for i, src in ipairs(sources) do
       set32(addr + (i - 1) * 20 + 16, src)
       if GLYPHS then
@@ -114,7 +209,9 @@ local function patch_strings()
   patched = true
   local t = STRINGS[TABLE_OF[SCENE] or error("warp.lua: scene " .. SCENE .. " has no string table")]
   local addr = string_addr(STR)
-  for i = 0, t[2] - 1 do set32(t[1] + i * 20 + 16, addr) end
+  local addrs = box(addr, t == STRINGS.config and 26 or 32)
+  for i = 0, t[2] - 1 do set32(t[1] + i * 20 + 16, addrs[i % #addrs + 1]) end
+  if t == STRINGS.credits and addrs[1] ~= addr then roll_shows(addrs) end
   L.log(string.format("STRING %d at %08x", STR, addr))
 end
 
@@ -181,6 +278,7 @@ L.on_frame(function()
   if S.via == "title" then
     local state, sub = get(STATE), get(SUB)
     if state == 7 then patch_strings() end -- not before: the EXE's tables aren't loaded in the first frames
+    if state == 7 and STAFF_DUMP and not patched then patched = true; dump_staff(); L.stop() end
     if state == 7 and sub == 1 and S.sub ~= 1 and frame - pressed >= 90 then pressed = frame; L.press("start", 6) end
     if state == 7 and sub == S.sub then enter("title") end
   elseif selecting and S.via ~= "select" then

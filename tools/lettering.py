@@ -1,4 +1,5 @@
 """English text patch for SLPS_002.48. All offsets are EXE file offsets."""
+import hashlib
 import json
 import struct
 import subprocess
@@ -10,6 +11,14 @@ ARMIPS = ROOT / "tools/armips/armips.exe"
 # Button symbols in script/ and the ASCII codes whose glyphs draw them (fonts/climber.txt).
 SYMBOLS = {"△": "^", "○": "`", "×": "{", "□": "}"}
 SPRITES = 0xDF764 # width field of staff sprite 1; stride 28
+# font.asm's two sites as the retail game has them: the BIOS glyph lookup function, then unreferenced code.
+HOOK = 0x800B116C - disc.EXE_BASE
+HOOK_ORIG = bytes.fromhex(
+    "e0ffbd271c00bfaf1800beaf21f0a0032000c4af2000c28f000000000000439000000000001203002000c48f0000000001008324"
+    "212060000000839000000000251843001000c3a71000c29700000000212040004cd6020c00000000211840002110600076c40208"
+    "0000000021e8c0031c00bf8f1800be8f2000bd270800e00300000000")
+FONT = 0x800B1820 - disc.EXE_BASE
+FONT_ORIG_SHA1 = "9a763490e068e83e085484d53b8212a1b4f65599" # of 0x380 bytes
 # Each row is a 256px texture. List the sprite numbers in string order and
 # allocate the entire row, including the Japanese gaps, to their English names.
 STAFF = {
@@ -72,23 +81,23 @@ def staff_rows(lines, packed):
     return pack([(sprite, text) for row in fields for sprite, _, text in row]) if packed else fields
 
 
-def layout(data, rows):
+def layout(put, orig, rows):
     for pos in range(0x1904, 0x1904 + 16 * 20, 20):
-        struct.pack_into("<H", data, pos + 8, 56)
+        put(pos + 8, struct.pack("<H", 56), "help x")
     widths = {}
     for row, parts in enumerate(rows):
         u = 0
         for sprite, cells, _ in parts:
             pos = SPRITES + 28 * (sprite - 1)
             width = cells * 8
-            struct.pack_into("<HHHBBHH", data, pos, width, 16, 30, u, row * 16, 0, 485)
+            put(pos, struct.pack("<HHHBBHH", width, 16, 30, u, row * 16, 0, 485), f"sprite {sprite}")
             widths[sprite] = width
             u += width
         if u > 256:
             raise ValueError(f"staff texture {row} has width {u}")
-    for i, sprite in enumerate(data[0x2820:0x2858]):
+    for i, sprite in enumerate(orig[0x2820:0x2858]):
         if sprite < 32:  # role titles use a separate texture
-            struct.pack_into("<H", data, 0x273E + 4 * i, (320 - widths[sprite]) // 2)
+            put(0x273E + 4 * i, struct.pack("<H", (320 - widths[sprite]) // 2), f"roll x {i}")
 
 
 def english(lang="en"):
@@ -96,21 +105,55 @@ def english(lang="en"):
     return {row["id"]: tuple(row[lang].split("|")) for bank in BANKS for row in script(bank)}
 
 
+def assemble(folder, image):
+    """font.asm applied to a copy of image. folder holds font.bin."""
+    target = folder / disc.EXE
+    target.write_bytes(image)
+    subprocess.run([ARMIPS, ROOT / "tools/asm/font.asm", "-erroronwarning"], cwd=folder, check=True)
+    return target.read_bytes()
+
+
+def asm_spans(folder, size):
+    """[(start, end)] the assembler writes: whatever differs after assembling onto all-00 and all-FF images."""
+    written = set()
+    for fill in (0, 255):
+        written.update(i for i, byte in enumerate(assemble(folder, bytes([fill]) * size)) if byte != fill)
+    spans = []
+    for i in sorted(written):
+        if spans and spans[-1][1] == i:
+            spans[-1][1] = i + 1
+        else:
+            spans.append([i, i + 1])
+    return [tuple(span) for span in spans]
+
+
 def patch(tree, lines, packed=False):
     """Install the hook and fixed slots. lines maps the EXE IDs to tuples of visible fields.
-    packed moves the staff names to wherever they fit (see staff_rows)."""
+    packed moves the staff names to wherever they fit (see staff_rows).
+    Returns every write as (offset, retail bytes, new bytes, writer), for romdiff.py --writes."""
     if not ARMIPS.exists():
         raise FileNotFoundError("run python tools/skill.py fetch_emu.py armips --version v0.11.0")
     exe = tree / disc.EXE
+    orig = disc.read(disc.EXE)
+    if exe.read_bytes() != orig:
+        raise ValueError("patch() expects the retail executable")
+    if orig[HOOK:HOOK + len(HOOK_ORIG)] != HOOK_ORIG or hashlib.sha1(orig[FONT:FONT + 0x380]).hexdigest() != FONT_ORIG_SHA1:
+        raise ValueError("font.asm's hook sites do not hold the retail code")
+    data, writes = bytearray(orig), []
+
+    def put(off, new, writer):
+        writes.append((off, orig[off:off + len(new)], bytes(new), writer))
+        data[off:off + len(new)] = new
+
     # Keep assembler inputs outside the packed tree.
     folder = tree.parent
     (folder / "font.bin").write_bytes(font())
-    target = folder / disc.EXE
-    target.write_bytes(exe.read_bytes())
-    subprocess.run([ARMIPS, ROOT / "tools/asm/font.asm", "-erroronwarning"], cwd=folder, check=True)
-    data = bytearray(target.read_bytes())
+    spans = asm_spans(folder, len(orig))
+    assembled = assemble(folder, orig)
+    for start, end in spans:
+        put(start, assembled[start:end], "font.asm")
     rows = staff_rows(lines, packed)
-    layout(data, rows)
+    layout(put, orig, rows)
     staff = dict(zip(STAFF, rows, strict=True))
     for bank in BANKS:
         for row in script(bank):
@@ -120,8 +163,15 @@ def patch(tree, lines, packed=False):
             else:
                 raw = b"".join(encode(t, 26 if bank == "config" else 32) for t in lines[key])
             pos = int(key, 16)
-            data[pos:pos + 32] = raw.ljust(32, b" ")
+            put(pos, raw.ljust(32, b" "), f"{bank} {key}")
     exe.write_bytes(data)
+    return writes
+
+
+def write_log(path, writes):
+    """In romdiff.py --writes format."""
+    path.write_text("".join(f"{off:X} {old.hex()} {new.hex()} {by}\n" for off, old, new, by in writes),
+                    encoding="utf-8", newline="\n")
 
 
 def script(bank):

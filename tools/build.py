@@ -72,7 +72,7 @@ def english(tree):
         if target.stat().st_size != len(data):
             raise ValueError(f"{path}: redraw changed the file size")
         target.write_bytes(data)
-    lettering.patch(tree, lettering.english(), packed=True)
+    return lettering.patch(tree, lettering.english(), packed=True)
 
 
 def main():

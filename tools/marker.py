@@ -3,6 +3,8 @@ from concurrent.futures import ThreadPoolExecutor
 import shutil
 import subprocess
 import sys
+import tempfile
+from pathlib import Path
 
 import numpy as np
 from PIL import Image
@@ -10,6 +12,7 @@ from PIL import Image
 import build
 import disc
 import lettering
+import scan
 from extract import BANKS, ROOT
 
 OUT = ROOT / "work/qa/marker"
@@ -41,7 +44,9 @@ def build_marker():
         pos = int(key, 16)
         if exe[pos:pos+36] != "".join(fields).ljust(32).encode("ascii") + bytes(4):
             raise ValueError(f"marker missing on disc: {key}")
-    print(f"{len(lines)} slots verified on {BIN.name}", flush=True)
+    with tempfile.TemporaryDirectory(dir=build.OUT) as tmp:
+        scan.check(exe, Path(tmp))
+    print(f"{len(lines)} slots verified on {BIN.name}, no Japanese left in its text", flush=True)
 
 
 def skill(*args):

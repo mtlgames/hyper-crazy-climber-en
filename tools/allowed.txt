@@ -1,25 +1,175 @@
 # Every SLPS_002.48 byte the English build may change: file offsets, inclusive (RAM - 0x8000F800).
-16C4-1903    # 16 config and sound test slots
-242C-2623    # 14 staff slots
-2A58-2CBB    # 17 memory card slots
-# x of the 16 config records (20 bytes each from 0x1904, +8)
-190C-190D
-1920-1921
-1934-1935
-1948-1949
-195C-195D
-1970-1971
-1984-1985
-1998-1999
-19AC-19AD
-19C0-19C1
-19D4-19D5
-19E8-19E9
-19FC-19FD
-1A10-1A11
-1A24-1A25
-1A38-1A39
-273C-281F    # credit roll: (scroll tick, screen x) pairs
-A196C-A19EF  # glyph lookup hook, 0x800B116C
-A2020-A239F  # font and scratch, 0x800B1820
-DF764-DFA03  # 24 staff sprite descriptors, 28 bytes each
+16C4-16E3    # config string 0, not its terminator
+16E8-1707    # config string 1, not its terminator
+170C-172B    # config string 2, not its terminator
+1730-174F    # config string 3, not its terminator
+1754-1773    # config string 4, not its terminator
+1778-1797    # config string 5, not its terminator
+179C-17BB    # config string 6, not its terminator
+17C0-17DF    # config string 7, not its terminator
+17E4-1803    # config string 8, not its terminator
+1808-1827    # config string 9, not its terminator
+182C-184B    # config string 10, not its terminator
+1850-186F    # config string 11, not its terminator
+1874-1893    # config string 12, not its terminator
+1898-18B7    # config string 13, not its terminator
+18BC-18DB    # config string 14, not its terminator
+18E0-18FF    # config string 15, not its terminator
+242C-244B    # staff string 0, not its terminator
+2450-246F    # staff string 1, not its terminator
+2474-2493    # staff string 2, not its terminator
+2498-24B7    # staff string 3, not its terminator
+24BC-24DB    # staff string 4, not its terminator
+24E0-24FF    # staff string 5, not its terminator
+2504-2523    # staff string 6, not its terminator
+2528-2547    # staff string 7, not its terminator
+254C-256B    # staff string 8, not its terminator
+2570-258F    # staff string 9, not its terminator
+2594-25B3    # staff string 10, not its terminator
+25B8-25D7    # staff string 11, not its terminator
+25DC-25FB    # staff string 12, not its terminator
+2600-261F    # staff string 13, not its terminator
+2A58-2A77    # memcard string 0, not its terminator
+2A7C-2A9B    # memcard string 1, not its terminator
+2AA0-2ABF    # memcard string 2, not its terminator
+2AC4-2AE3    # memcard string 3, not its terminator
+2AE8-2B07    # memcard string 4, not its terminator
+2B0C-2B2B    # memcard string 5, not its terminator
+2B30-2B4F    # memcard string 6, not its terminator
+2B54-2B73    # memcard string 7, not its terminator
+2B78-2B97    # memcard string 8, not its terminator
+2B9C-2BBB    # memcard string 9, not its terminator
+2BC0-2BDF    # memcard string 10, not its terminator
+2BE4-2C03    # memcard string 11, not its terminator
+2C08-2C27    # memcard string 12, not its terminator
+2C2C-2C4B    # memcard string 13, not its terminator
+2C50-2C6F    # memcard string 14, not its terminator
+2C74-2C93    # memcard string 15, not its terminator
+2C98-2CB7    # memcard string 16, not its terminator
+190C-190D    # x of config record 0
+1920-1921    # x of config record 1
+1934-1935    # x of config record 2
+1948-1949    # x of config record 3
+195C-195D    # x of config record 4
+1970-1971    # x of config record 5
+1984-1985    # x of config record 6
+1998-1999    # x of config record 7
+19AC-19AD    # x of config record 8
+19C0-19C1    # x of config record 9
+19D4-19D5    # x of config record 10
+19E8-19E9    # x of config record 11
+19FC-19FD    # x of config record 12
+1A10-1A11    # x of config record 13
+1A24-1A25    # x of config record 14
+1A38-1A39    # x of config record 15
+2742-2743    # credit roll x, entry 1 (sprite 1), not its scroll tick
+274A-274B    # credit roll x, entry 3 (sprite 1), not its scroll tick
+2752-2753    # credit roll x, entry 5 (sprite 2), not its scroll tick
+275A-275B    # credit roll x, entry 7 (sprite 3), not its scroll tick
+2762-2763    # credit roll x, entry 9 (sprite 4), not its scroll tick
+276A-276B    # credit roll x, entry 11 (sprite 17), not its scroll tick
+276E-276F    # credit roll x, entry 12 (sprite 5), not its scroll tick
+2772-2773    # credit roll x, entry 13 (sprite 6), not its scroll tick
+277A-277B    # credit roll x, entry 15 (sprite 6), not its scroll tick
+277E-277F    # credit roll x, entry 16 (sprite 17), not its scroll tick
+2782-2783    # credit roll x, entry 17 (sprite 5), not its scroll tick
+278A-278B    # credit roll x, entry 19 (sprite 7), not its scroll tick
+278E-278F    # credit roll x, entry 20 (sprite 8), not its scroll tick
+2792-2793    # credit roll x, entry 21 (sprite 9), not its scroll tick
+279A-279B    # credit roll x, entry 23 (sprite 10), not its scroll tick
+27A2-27A3    # credit roll x, entry 25 (sprite 10), not its scroll tick
+27AA-27AB    # credit roll x, entry 27 (sprite 11), not its scroll tick
+27AE-27AF    # credit roll x, entry 28 (sprite 12), not its scroll tick
+27B2-27B3    # credit roll x, entry 29 (sprite 13), not its scroll tick
+27BA-27BB    # credit roll x, entry 31 (sprite 14), not its scroll tick
+27BE-27BF    # credit roll x, entry 32 (sprite 15), not its scroll tick
+27C6-27C7    # credit roll x, entry 34 (sprite 16), not its scroll tick
+27CE-27CF    # credit roll x, entry 36 (sprite 19), not its scroll tick
+27D2-27D3    # credit roll x, entry 37 (sprite 18), not its scroll tick
+27D6-27D7    # credit roll x, entry 38 (sprite 20), not its scroll tick
+27DA-27DB    # credit roll x, entry 39 (sprite 6), not its scroll tick
+27DE-27DF    # credit roll x, entry 40 (sprite 17), not its scroll tick
+27E2-27E3    # credit roll x, entry 41 (sprite 1), not its scroll tick
+27E6-27E7    # credit roll x, entry 42 (sprite 21), not its scroll tick
+27EE-27EF    # credit roll x, entry 44 (sprite 2), not its scroll tick
+27F6-27F7    # credit roll x, entry 46 (sprite 3), not its scroll tick
+27FE-27FF    # credit roll x, entry 48 (sprite 7), not its scroll tick
+2802-2803    # credit roll x, entry 49 (sprite 4), not its scroll tick
+2806-2807    # credit roll x, entry 50 (sprite 22), not its scroll tick
+280A-280B    # credit roll x, entry 51 (sprite 23), not its scroll tick
+280E-280F    # credit roll x, entry 52 (sprite 18), not its scroll tick
+2812-2813    # credit roll x, entry 53 (sprite 24), not its scroll tick
+A196C-A19EF    # glyph lookup hook, 0x800B116C
+A2020-A239F    # font and scratch, 0x800B1820
+DF764-DF765    # staff sprite 1 width
+DF76A-DF76B    # staff sprite 1 u, v
+DF76E-DF76F    # staff sprite 1 CLUT y
+DF780-DF781    # staff sprite 2 width
+DF786-DF787    # staff sprite 2 u, v
+DF78A-DF78B    # staff sprite 2 CLUT y
+DF79C-DF79D    # staff sprite 3 width
+DF7A2-DF7A3    # staff sprite 3 u, v
+DF7A6-DF7A7    # staff sprite 3 CLUT y
+DF7B8-DF7B9    # staff sprite 4 width
+DF7BE-DF7BF    # staff sprite 4 u, v
+DF7C2-DF7C3    # staff sprite 4 CLUT y
+DF7D4-DF7D5    # staff sprite 5 width
+DF7DA-DF7DB    # staff sprite 5 u, v
+DF7DE-DF7DF    # staff sprite 5 CLUT y
+DF7F0-DF7F1    # staff sprite 6 width
+DF7F6-DF7F7    # staff sprite 6 u, v
+DF7FA-DF7FB    # staff sprite 6 CLUT y
+DF80C-DF80D    # staff sprite 7 width
+DF812-DF813    # staff sprite 7 u, v
+DF816-DF817    # staff sprite 7 CLUT y
+DF828-DF829    # staff sprite 8 width
+DF82E-DF82F    # staff sprite 8 u, v
+DF832-DF833    # staff sprite 8 CLUT y
+DF844-DF845    # staff sprite 9 width
+DF84A-DF84B    # staff sprite 9 u, v
+DF84E-DF84F    # staff sprite 9 CLUT y
+DF860-DF861    # staff sprite 10 width
+DF866-DF867    # staff sprite 10 u, v
+DF86A-DF86B    # staff sprite 10 CLUT y
+DF87C-DF87D    # staff sprite 11 width
+DF882-DF883    # staff sprite 11 u, v
+DF886-DF887    # staff sprite 11 CLUT y
+DF898-DF899    # staff sprite 12 width
+DF89E-DF89F    # staff sprite 12 u, v
+DF8A2-DF8A3    # staff sprite 12 CLUT y
+DF8B4-DF8B5    # staff sprite 13 width
+DF8BA-DF8BB    # staff sprite 13 u, v
+DF8BE-DF8BF    # staff sprite 13 CLUT y
+DF8D0-DF8D1    # staff sprite 14 width
+DF8D6-DF8D7    # staff sprite 14 u, v
+DF8DA-DF8DB    # staff sprite 14 CLUT y
+DF8EC-DF8ED    # staff sprite 15 width
+DF8F2-DF8F3    # staff sprite 15 u, v
+DF8F6-DF8F7    # staff sprite 15 CLUT y
+DF908-DF909    # staff sprite 16 width
+DF90E-DF90F    # staff sprite 16 u, v
+DF912-DF913    # staff sprite 16 CLUT y
+DF924-DF925    # staff sprite 17 width
+DF92A-DF92B    # staff sprite 17 u, v
+DF92E-DF92F    # staff sprite 17 CLUT y
+DF940-DF941    # staff sprite 18 width
+DF946-DF947    # staff sprite 18 u, v
+DF94A-DF94B    # staff sprite 18 CLUT y
+DF95C-DF95D    # staff sprite 19 width
+DF962-DF963    # staff sprite 19 u, v
+DF966-DF967    # staff sprite 19 CLUT y
+DF978-DF979    # staff sprite 20 width
+DF97E-DF97F    # staff sprite 20 u, v
+DF982-DF983    # staff sprite 20 CLUT y
+DF994-DF995    # staff sprite 21 width
+DF99A-DF99B    # staff sprite 21 u, v
+DF99E-DF99F    # staff sprite 21 CLUT y
+DF9B0-DF9B1    # staff sprite 22 width
+DF9B6-DF9B7    # staff sprite 22 u, v
+DF9BA-DF9BB    # staff sprite 22 CLUT y
+DF9CC-DF9CD    # staff sprite 23 width
+DF9D2-DF9D3    # staff sprite 23 u, v
+DF9D6-DF9D7    # staff sprite 23 CLUT y
+DF9E8-DF9E9    # staff sprite 24 width
+DF9EE-DF9EF    # staff sprite 24 u, v
+DF9F2-DF9F3    # staff sprite 24 CLUT y
