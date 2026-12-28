@@ -1,2 +1,20 @@
 # SHA-1 of the supported dump, in sha1sum format (`sha1sum -c rom.sha1` works too). One line per file for discs.
-<sha1>  rom/<file>
+b0541f6b7cef410f3255cb075b61cdde832855cd  rom/Hyper Crazy Climber (Japan) (Track 01).bin
+616214a0be81e3781b969293d61ea4ffe48b3557  rom/Hyper Crazy Climber (Japan) (Track 02).bin
+070915b0d540ae75a1cf22435eb98fbd817ca1fe  rom/Hyper Crazy Climber (Japan) (Track 03).bin
+8eabdd437e242c25443340aaabdb0510cf47c17a  rom/Hyper Crazy Climber (Japan) (Track 04).bin
+9e65d3297a96973086ab1433e770d1a529dd71a6  rom/Hyper Crazy Climber (Japan) (Track 05).bin
+57907d5e31fe092242c604e4044a782578a0ed51  rom/Hyper Crazy Climber (Japan) (Track 06).bin
+45b246134d9812054e802217cecf453e34580e2e  rom/Hyper Crazy Climber (Japan) (Track 07).bin
+ed5ffbe273d201c70cfd774442953f513919b2c8  rom/Hyper Crazy Climber (Japan) (Track 08).bin
+323c691880ccf2065c79f2c753d2d5ab9370c254  rom/Hyper Crazy Climber (Japan) (Track 09).bin
+6a90bc4821b38c2b0d4912e0889ba64f00cad792  rom/Hyper Crazy Climber (Japan) (Track 10).bin
+95f3bd14d5cbf7551ba23a7eac38302facc9abff  rom/Hyper Crazy Climber (Japan) (Track 11).bin
+2c7926fbea8a2fece8cb7d6a559fa7433cfce160  rom/Hyper Crazy Climber (Japan) (Track 12).bin
+cbeefbff697c6edea28fb3bfb27590658a408ff9  rom/Hyper Crazy Climber (Japan) (Track 13).bin
+553c49f88e6553d33d88cd049462d09580aab5c3  rom/Hyper Crazy Climber (Japan) (Track 14).bin
+3c080c4305ed8996f4ab2d869fd2710accc82470  rom/Hyper Crazy Climber (Japan) (Track 15).bin
+48927f2562baaca195aec465a0f50fb5e5acdc3c  rom/Hyper Crazy Climber (Japan) (Track 16).bin
+2936369ec38e3e268fb316a4aa6496a50378c99a  rom/Hyper Crazy Climber (Japan) (Track 17).bin
+5e9e066fa3a01a16f452cb37d5f23d9b87b0ae8d  rom/Hyper Crazy Climber (Japan) (Track 18).bin
+4080ae9a639a1a23c7840f7143d163c4b28f7937  rom/Hyper Crazy Climber (Japan).cue

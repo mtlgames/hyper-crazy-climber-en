@@ -1,0 +1,2 @@
+# Cold boot, untouched, to the title screen (logo movie, then title; "PRESS START" blinks from ~2900).
+3000 -

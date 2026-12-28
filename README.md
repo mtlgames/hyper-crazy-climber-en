@@ -1,6 +1,6 @@
-# <Game title> English translation
+# Hyper Crazy Climber English translation
 
-Unofficial English fan translation of **<Game title>** (<platform>, <publisher>, <year>): the source text and tools
+Unofficial English fan translation of **Hyper Crazy Climber** (PlayStation, Nichibutsu, 1996): the source text and tools
 that build the patch.
 
 **Just want to play?** Download the patch from [Releases](../../releases) and follow its README. This repository holds
