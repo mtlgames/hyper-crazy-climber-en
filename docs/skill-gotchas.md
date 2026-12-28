@@ -11,3 +11,7 @@ One line each: the reference file it belongs in, then the fact.
 - graphics.md §Edit and re-import: list the graphics texts in `script/graphics.json` (id, jp, en): the lint, pairs, chapters and story pass then cover them with the strings, and the redraw tool reads its wording there.
 - graphics.md §Find the source (PS1): scan the EXE for sprite records with the TIM's texture page and CLUT position; they give each label's visible width, which can be narrower than the free texture beside it.
 - platform-ps1.md: A cold warp can show textures in VRAM and correct sprite packets yet leave all names transparent. Check the CLUT selected by each packet against the palettes loaded on that route.
+- emulator-qa.md §Visual QA: when the build keeps the original's timing, run the same warps on both discs and diff the shots per scene (`tools/debug/tourdiff.py`): any change outside the translated text shows at once, and every sheet gets a JP twin.
+- emulator-qa.md §Visual QA: codex misread small pixel letters (an H "missing its upright") on a full-frame sheet and passed them on a 4x close-up: give each redrawn picture its own `sheet.py --crop --zoom 4` sheet.
+- emulator-qa.md §Debug tool: warping straight into a memory card window skips the game's own card read, so a saved card looks empty. Go in through the title menu.
+- platform-ps1.md: mkpsxiso "Cannot open or create output image file" during tests meant a full disk (2 GB free; each build test writes several disc images), not a bad build.

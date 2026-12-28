@@ -8,6 +8,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this)
 - Graphics: `python -X utf8 tools/gfx.py` -> work/gfx/en/ (JP and EN pictures, zoomed pairs c1-c8.png; wording in `script/graphics.json`)
 - Review:   `python -X utf8 tools/batches.py chapters`, `... batches.py pairs b001 --out work/review/b001.txt`, `tools/gfx.py`, then `python -X utf8 tools/review.py` (lines, story, art by codex)
+- Tour:     `python -X utf8 tools/tour.py en` (and `jp`) -> every screen in `work/qa/tour/`, all English text pixel-checked; the visual-QA steps after it: `docs/re/debug.md`
 - Smoke:    `python -X utf8 tools/skill.py emu.py build/hyper-crazy-climber_en.cue --out work/qa/smoke --route tools/routes/boot.txt --smoke`
 - Warp:     `python -X utf8 tools/skill.py emu.py build/hyper-crazy-climber_en.cue --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='stage3'" --debugger --frames 14000` (scenes, string viewer and the all-scene regen: `docs/re/debug.md`); never ask the user to play to a scene
 - Release:  `python -X utf8 tools/release.py --version X.Y` (added in phase 9: patch + verify; never publish without the user)

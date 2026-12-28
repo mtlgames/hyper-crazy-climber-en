@@ -21,10 +21,18 @@ local SCENES = {
   config       = { via = "title", sub = 6, force = 6, settle = 180 },
   config_type  = { via = "title", sub = 6, force = 6, settle = 300, press = { { 120, "up" }, { 170, "up" } } },
   config_sound = { via = "title", sub = 6, force = 6, settle = 300, press = { { 120, "up" } } },
+  config_type1 = { via = "title", sub = 6, force = 6, settle = 340, press = { { 120, "up" }, { 170, "up" }, { 230, "left" } } },
+  config_type2 = { via = "title", sub = 6, force = 6, settle = 400,
+                   press = { { 120, "up" }, { 170, "up" }, { 230, "left" }, { 290, "right" } } },
+  config_type3 = { via = "title", sub = 6, force = 6, settle = 340, press = { { 120, "up" }, { 170, "up" }, { 230, "right" } } },
+  -- pick slot 1 and YES; needs a card (--sav) with a save, such as the one the save_done run leaves
+  load_done    = { via = "title", sub = 3, settle = 1500, press = { { 90, "down" }, { 150, "circle" }, { 500, "up" }, { 560, "up" },
+                   { 620, "up" }, { 700, "circle" }, { 850, "up" }, { 920, "circle" } } },
 
   player_select = { via = "select", settle = 400 },
   player_bunny  = { via = "select", settle = 500, press = { { 400, "left" } } },
   player_robot  = { via = "select", settle = 500, press = { { 400, "right" } } },
+  player_climber = { via = "select", settle = 600, press = { { 400, "left" }, { 500, "right" } } },
 
   map        = { via = "map", settle = 240 },
   map_save   = { via = "map", settle = 500, press = { { 240, "select" } } },
@@ -39,7 +47,34 @@ local SCENES = {
   credits    = { via = "map", state = 8, ending = true, settle = 3400 },
 
   stage_clear = { via = "stage", stage = 0, state = 6, settle = 240 },
+  -- a play that misses: coins (0x80108F88), close the help, insert a coin, stop the reels; ends on the MISS plate
+  slot_miss   = { via = "map", state = 9, settle = 995, poke = { [0x80108F88] = 9 },
+                  press = { { 420, "circle" }, { 540, "triangle" }, { 600, "circle" }, { 660, "circle" }, { 720, "circle" },
+                            { 780, "circle" } } },
 }
+-- The stage map with n stages cleared (0x80109094; the slot machine opens at 2, stage 7 at 6) and their bonus round
+-- crystals won (flags from 0x80108CDC).
+local function cleared(n)
+  local poke = { [0x80109094] = n }
+  for i = 0, n - 1 do poke[0x80108CDC + i] = 1 end
+  return { via = "map", settle = 300, poke = poke }
+end
+SCENES.map_half = cleared(3)
+SCENES.map_open = cleared(6)
+-- Signs partway up a stage: `at` moves the background (scroll y of the stage's GsBG, 3072 at the start) there.
+SCENES.sign_rocks = { via = "stage", stage = 0, settle = 110, at = { { 60, 0x8017601A, 1840, 2 } } }
+SCENES.sign_ahead = { via = "stage", stage = 5, settle = 110, at = { { 60, 0x8017601A, 1530, 2 } } }
+-- Bonus round, entered as 0x800273D4 does: 60 seconds (0x80108C48), frame counter 0. Catching 100 crystals (0x80108E38)
+-- ends it with a prize: the 10000 PTS tag when the other prize has been won before (0x80108C18), else that prize.
+-- With `seconds` it runs out of time instead.
+local function bonus(seconds, crystals, won, settle)
+  return { via = "stage", stage = 0, state = 10, settle = settle, poke = { [0x80108C48] = seconds, [0x80108B30] = 0 },
+           at = crystals and { { 500, 0x80108C18, won, 1 }, { 500, 0x80108E38, crystals, 1 } } or nil }
+end
+SCENES.bonus = bonus(60, nil, nil, 800)
+SCENES.bonus_points = bonus(60, 100, 1, 1500)
+SCENES.bonus_prize = bonus(60, 100, 0, 1500)
+SCENES.bonus_lost = bonus(6, nil, nil, 1500)
 -- short settle: with no spare lives a hazard ends a stage within a few seconds
 for i = 1, 7 do SCENES["stage" .. i] = { via = "stage", stage = i - 1, settle = 110 } end
 
@@ -192,6 +227,7 @@ end
 
 local S = SCENE ~= nil and SCENE ~= "" and SCENES[SCENE] or nil
 if SCENE ~= nil and SCENE ~= "" and not S then error("warp.lua: no scene " .. tostring(SCENE)) end
+if STAGE and S and S.stage then S.stage = STAGE - 1 end -- --var STAGE=1..7: the same scene on another stage
 
 local frame, entered, last, patched = 0, nil, nil, false
 local function enter(why)
@@ -259,10 +295,12 @@ if S then
       if S.ending then
         set(ROUND, 6); set(0x80109094, 6); set(0x80108DC0, 0); go(8); enter("ending")
       elseif S.via == "map" then
+        for a, v in pairs(S.poke or {}) do set(a, v) end
         if S.state then go(S.state) end
         enter("map")
       end
     elseif S.via == "stage" and s == 3 and not entered then
+      for a, v in pairs(S.poke or {}) do set(a, v) end
       if S.state then go(S.state) end
       enter("stage")
     end
@@ -314,8 +352,16 @@ L.on_frame(function()
     if frame % 90 == 0 then L.press("circle", 6) end
   end
   if entered then
+    if MAX and frame == entered + 40 then -- --var MAX=1: the largest score (the game's cap) and 99 coins
+      set32(0x80108B38, 9999999); set(0x80108F88, 99)
+    end
     for _, p in ipairs(S.press or {}) do
       if frame == entered + p[1] then L.press(p[2], 6) end
+    end
+    for _, p in ipairs(S.at or {}) do -- { frame, address, value, bytes }
+      if frame == entered + p[1] then
+        for i = 0, p[4] - 1 do set(p[2] + i, math.floor(p[3] / 256 ^ i) % 256) end
+      end
     end
     if SCENE_FLAG then
       -- a stage scene must also be on the stage it asked for
@@ -324,6 +370,9 @@ L.on_frame(function()
         L.log((ok and "SCENE_OK " or "SCENE_FAIL ") .. SCENE .. " frame " .. frame)
         last = ok
       end
+    end
+    for _, t in ipairs(SNAP or {}) do -- --var "SNAP={60,120}": shots t0060.png.. that many frames after the screen is entered
+      if frame == entered + t then L.shot(string.format("t%04d", t)) end
     end
     if frame == entered + (SETTLE or S.settle) then L.stop() end
   end

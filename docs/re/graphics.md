@@ -1,8 +1,8 @@
 # Text drawn as graphics
 
 Survey: every TIM rendered with CLUT 0 (`tools/tim.py`), one frame per second of every movie, and
-`ocr_jp.py` over the TIM PNGs (7 flags, all listed below). On the English build, player select, the slot panel and the map footer
-have been seen in the emulator (phase 7); the rest is for phase 8.
+`ocr_jp.py` over the TIM PNGs (7 flags, all listed below). Phase 8 saw every row below in
+English from a cold boot (the bonus tag in all six stages): the `.zoom` sheets of `tools/tour.py`.
 
 ## Japanese: redrawn by `tools/gfx.py`
 

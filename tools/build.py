@@ -75,8 +75,21 @@ def english(tree):
     return lettering.patch(tree, lettering.english(), packed=True)
 
 
+def export_strings():
+    """For the QA gates: strings.tsv (id, RAM address the game reads the string from) and text.tsv (id, group, jp, en)."""
+    import disc
+    import lettering
+
+    rows = [(bank, row) for bank in lettering.BANKS for row in lettering.script(bank)]
+    strings = "".join(f"{row['id']}\t{int(row['id'], 16) + disc.EXE_BASE:08X}\n" for _, row in rows)
+    text = "id\tgroup\tjp\ten\n" + "".join(f"{row['id']}\t{bank}\t{row['jp']}\t{row['en']}\n" for bank, row in rows)
+    (OUT / "strings.tsv").write_text(strings, encoding="utf-8", newline="\n")
+    (OUT / "text.tsv").write_text(text, encoding="utf-8", newline="\n")
+
+
 def main():
     build_track1(OUT_BIN, english)
+    export_strings()
     OUT_CUE.write_text(make_cue(CUE.read_text(encoding="utf-8")), encoding="utf-8", newline="\r\n")
     print(f"built {OUT_CUE.relative_to(ROOT)}")
 

@@ -93,7 +93,8 @@ def check_line(image, line, x, y):
         raise ValueError(f"incorrect pixels at {x},{y}: {line!r}")
 
 
-def check_roll(lines):
+def check_roll(lines, folder=OUT / "roll", proofs_dir=OUT):
+    """Every staff name (as the font's ASCII codes) must appear whole, centred and shadowed in some frame of folder."""
     # The credits use a blue gradient. Find each moving label independently
     # of the background and the frame at which the ending movie completes.
     rg = [230, 222, 213, 205, 197, 189, 172, 148, 131, 106, 82, 65]
@@ -101,7 +102,7 @@ def check_roll(lines):
     palette = np.array([rg, rg, blue]).T
     pending = {t: mask(t) for key in lettering.STAFF for t in lines[key]}
     proofs = set()
-    for path in sorted((OUT / "roll").glob("f??????.png")):
+    for path in sorted(folder.glob("f??????.png")):
         image = pixels(path)
         for text, expected in list(pending.items()):
             w = 8 * len(text)
@@ -116,8 +117,8 @@ def check_roll(lines):
                 shadow = np.pad(expected, ((1, 0), (1, 0)))[:-1, :-1] & ~expected
                 if ink[expected].all() and not image[y:y+12, x:x+w][shadow].any():
                     del pending[text]
-                    if len(text) not in proofs:
-                        shutil.copyfile(path, OUT / f"staff{len(text)}.png")
+                    if proofs_dir and len(text) not in proofs:
+                        shutil.copyfile(path, proofs_dir / f"staff{len(text)}.png")
                         proofs.add(len(text))
                     break
     if pending:

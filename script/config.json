@@ -101,7 +101,7 @@
    "0x19B4"
   ],
   "jp": "タイプ３はアーケード型で　　　　",
-  "en": "Type 3 (Arcade):",
+  "en": "Type 3 (Arcade): D-pads",
   "max": 32,
   "box": "config",
   "status": "done",
@@ -113,7 +113,7 @@
    "0x19C8"
   ],
   "jp": "左手はコントローラ１、　　　　　",
-  "en": "Left: Controller 1 D-pad,",
+  "en": "Left hand: Controller 1",
   "max": 32,
   "box": "config",
   "status": "done",
@@ -125,7 +125,7 @@
    "0x19DC"
   ],
   "jp": "右手は２の方向キー。　　　　　　",
-  "en": "right: Controller 2 D-pad.",
+  "en": "Right hand: Controller 2",
   "max": 32,
   "box": "config",
   "status": "done",
@@ -161,7 +161,7 @@
    "0x1A18"
   ],
   "jp": "○ボタンは曲スタートで　　　　　",
-  "en": "○ button plays a track,",
+  "en": "○ button plays a track.",
   "max": 32,
   "box": "config",
   "status": "done",
