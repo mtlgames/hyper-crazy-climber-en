@@ -55,10 +55,10 @@ def build_track1(dst, edit=None):
         os.replace(image, dst)
 
 
-def make_cue(text):
+def make_cue(text, track=OUT_BIN):
     """The original cue with track 1 replaced by our .bin and the audio tracks read from ../rom/."""
     def repl(m):
-        return f'FILE "{OUT_BIN.name}"' if m[1] == TRACK1.name else f'FILE "../rom/{m[1]}"'
+        return f'FILE "{track.name}"' if m[1] == TRACK1.name else f'FILE "../rom/{m[1]}"'
     return re.sub(r'FILE "([^"]+)"', repl, text)
 
 

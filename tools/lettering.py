@@ -1,0 +1,116 @@
+"""English text patch for SLPS_002.48. All offsets are EXE file offsets."""
+import json
+import struct
+import subprocess
+
+import disc
+from extract import BANKS, ROOT
+
+ARMIPS = ROOT / "tools/armips/armips.exe"
+SPRITES = 0xDF764  # width field of staff sprite 1; stride 28
+# Each row is a 256px texture. List the sprite numbers in string order and
+# allocate the entire row, including the Japanese gaps, to their English names.
+STAFF = {
+    "242C": ((1, 16), (2, 16)),
+    "2450": ((3, 16), (4, 16)),
+    "2474": ((7, 18), (8, 14)),
+    "2498": ((10, 32),),
+    "24BC": ((12, 16), (13, 16)),
+    "24E0": ((16, 32),),
+    "2504": ((18, 16), (9, 16)),
+    "2528": ((20, 16), (19, 16)),
+    "254C": ((22, 18), (23, 14)),
+    "2570": ((5, 16), (6, 16)),
+    "2594": ((24, 16), (11, 16)),
+    "25B8": ((15, 16), (17, 16)),
+    "25DC": ((21, 32),),
+    "2600": ((14, 32),),
+}
+
+
+def font():
+    rows = (ROOT / "fonts/climber.txt").read_text(encoding="ascii").splitlines()
+    if "".join(row[0] for row in rows) != "".join(map(chr, range(32, 127))):
+        raise ValueError("expected printable ASCII in order")
+    data = bytearray()
+    for row in rows:
+        glyph = bytes.fromhex(row[2:])
+        # Column 7 stays blank for the one-pixel shadow even on M and W.
+        if len(glyph) != 9 or max(glyph) > 127 or any(glyph) != (row[0] != " "):
+            raise ValueError(f"bad 7x9 glyph: {row!r}")
+        data.extend(bits << 1 for bits in glyph)
+    return data
+
+
+def encode(text, cells):
+    if len(text) > cells or any(not 32 <= ord(c) <= 126 for c in text):
+        raise ValueError(f"expected at most {cells} printable ASCII characters: {text!r}")
+    return text.ljust(cells).encode("ascii")
+
+
+def layout(data):
+    for pos in range(0x1904, 0x1904 + 16 * 20, 20):
+        struct.pack_into("<H", data, pos + 8, 56)
+    widths = {}
+    for row, parts in enumerate(STAFF.values()):
+        u = 0
+        for sprite, cells in parts:
+            pos = SPRITES + 28 * (sprite - 1)
+            width = cells * 8
+            struct.pack_into("<HHHBBHH", data, pos, width, 16, 30, u, row * 16, 0, 485)
+            widths[sprite] = width
+            u += width
+        if u != 256:
+            raise ValueError(f"staff texture {row} has width {u}")
+    for i, sprite in enumerate(data[0x2820:0x2858]):
+        if sprite < 32:  # role titles use a separate texture
+            struct.pack_into("<H", data, 0x273E + 4 * i, (320 - widths[sprite]) // 2)
+
+
+def patch(tree, lines):
+    """Install the hook and fixed slots. lines maps the EXE IDs to tuples of visible fields."""
+    if not ARMIPS.exists():
+        raise FileNotFoundError("run python tools/skill.py fetch_emu.py armips --version v0.11.0")
+    exe = tree / disc.EXE
+    # Keep assembler inputs outside the packed tree.
+    folder = tree.parent
+    (folder / "font.bin").write_bytes(font())
+    target = folder / disc.EXE
+    target.write_bytes(exe.read_bytes())
+    subprocess.run([ARMIPS, ROOT / "tools/asm/font.asm", "-erroronwarning"], cwd=folder, check=True)
+    data = bytearray(target.read_bytes())
+    layout(data)
+    for bank in BANKS:
+        for row in script(bank):
+            key = row["id"]
+            widths = [w for _, w in STAFF[key]] if bank == "staff" else [26 if bank == "config" else 32]
+            raw = b"".join(encode(t, w) for t, w in zip(lines[key], widths, strict=True))
+            pos = int(key, 16)
+            data[pos:pos + 32] = raw.ljust(32, b" ")
+    exe.write_bytes(data)
+
+
+def script(bank):
+    return json.loads((ROOT / "script" / f"{bank}.json").read_text(encoding="utf-8"))
+
+
+def export_boxes(path, lines):
+    """Match each English field to the pixels actually sampled in the Japanese game."""
+    original = disc.read(disc.EXE)
+    with path.open("w", encoding="utf-8", newline="\n") as out:
+        for bank in BANKS:
+            for row in script(bank):
+                key = row["id"]
+                jp = row["jp"]
+                if bank == "staff":
+                    for index, ((sprite, cells), text) in enumerate(zip(STAFF[key], lines[key], strict=True)):
+                        pos = SPRITES + (sprite - 1) * 28
+                        w, u = original[pos], original[pos+6]
+                        source = jp[u//16:(u+w)//16]
+                        print(key + "AB"[index], f"staff{cells}", source, text, sep="\t", file=out)
+                else:
+                    group = bank
+                    if bank == "memcard":
+                        record = (int(row["ptr"][0], 16) - 16 - BANKS[bank][1]) // 20
+                        group = "prompt" if record in (1, 2, 3, 7, 8, 9) else "message"
+                    print(key, group, jp.rstrip("　"), lines[key][0], sep="\t", file=out)

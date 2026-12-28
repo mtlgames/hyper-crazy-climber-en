@@ -1,0 +1,8 @@
+# group	wrap	line_max	shot	note
+config	none	26	work/qa/marker/config0/final.png	Help at x56..263, y136/152/168/184. One line per record.
+message	none	32	work/qa/marker/single/final.png	Single card message at x32..287, y96.
+prompt	none	32	work/qa/marker/card30/final.png	Three card rows at x32..287, y96/120/144. Choices share the last row.
+staff14	none	14	work/qa/marker/staff14.png	112px name sprite at x104..215.
+staff16	none	16	work/qa/marker/staff16.png	128px name sprite at x96..223.
+staff18	none	18	work/qa/marker/staff18.png	144px name sprite at x88..231.
+staff32	none	32	work/qa/marker/staff32.png	256px name sprite at x32..287.

@@ -32,11 +32,28 @@ the retail game never shows it. The leftover debug menu at 0x80014458 was not ne
 
 The `BONUS_S*.TIM` sprites (with the 10000点 tag) are bonus characters inside the stages, not separate stages.
 
-## Open: staff names in the credits
+## Staff names in the credits
 
-The 14 staff-name strings are rendered into VRAM (near x 896, y 256, seen in a dump during the roll), but no frame
-of the warped ending (shots every 200 frames) shows them beside the role titles. Before translating them, find the
-primitive that should draw them (function 0x800B0318) or confirm the retail game never shows them.
+0x800B0318 uploads 14 rows at VRAM (896,256). The loop at 0x800B0518 reads 56 pairs of
+16-bit (scroll tick, screen x) at EXE 0x273C and sprite IDs at 0x2820. IDs 1–24 are staff
+sprites, some repeated. IDs ≥32 are role and other graphics. Each is drawn twice, the second
+copy offset by (1,1) and darkened for the shadow. For staff sprite n, EXE offset
+`0xDF764 + (n - 1) * 28` holds `u16 width,height,page; u8 u,v; u16 clut_x,clut_y`.
+
+The original warped roll emits the correct GPU packets but the CLUT at (0,511) is empty.
+Adding `--script tools/debug/palette.lua` to the original credits warp makes the Japanese names
+visible using the gradient at (0,485). This only establishes what happens on the warp, which
+skips earlier screens. The English patch selects this loaded palette in the descriptors and
+centres each sprite in every occurrence. Use the ordinary warp without the palette probe for QA.
+
+## Marker viewer
+
+`--var PAGE=n` on `config_sound` puts four successive strings starting at STR n into the four
+real help rows. Add `--var GLYPHS=1` to stress all 95 printable ASCII glyphs and two spaces.
+On `save_done`, PAGE selects three successive strings for the three-line card window by passing
+the format prompt records and count to 0x800B361C. Without PAGE the normal single message appears.
+For `credits`, `--var SETTLE=6000 --shot-every 150` covers the name roll. `tools/marker.py`
+uses these modes from cold boots. It writes proof shots under `work/qa/marker/`.
 
 ## Not covered
 

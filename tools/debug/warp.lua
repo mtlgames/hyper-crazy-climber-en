@@ -55,6 +55,18 @@ end
 local function set32(a, v)
   for i = 0, 3 do set(a + i, math.floor(v / 256 ^ i) % 256) end
 end
+
+-- On an unmodified build only, test the proposed font area (unreferenced RGB conversion).
+if TRAP_FONT then
+  local armed = false
+  L.on_exec(0x800B5874, function()
+    if not armed then
+      armed = true
+      for a = 0x800B1820, 0x800B1B9C, 4 do set32(a, 13) end -- BREAK
+      L.log("TRAP_FONT armed")
+    end
+  end)
+end
 -- string id -> address: the 47 distinct pointers, in table order
 local function string_addr(id)
   local seen, list = {}, {}
@@ -77,6 +89,27 @@ local function enter(why)
 end
 
 local function patch_strings()
+  if not patched and PAGE then
+    -- Batch viewer. Keep the four sound-test rows or the three card prompt rows
+    -- and change only their sources. PAGE uses the same numbering as STR.
+    patched = true
+    local config = SCENE == "config_sound"
+    local addr = config and 0x80011104 + 11 * 20 or 0x800124BC + 20
+    local n = config and 4 or 3
+    local sources = {}
+    for i = 1, n do sources[i] = string_addr(PAGE + i - 1) end
+    for i, src in ipairs(sources) do
+      set32(addr + (i - 1) * 20 + 16, src)
+      if GLYPHS then
+        for j = 0, 31 do
+          local k = (i - 1) * 24 + j
+          set(src + j, j < 24 and math.max(32, k + 31) or 32)
+        end
+      end
+    end
+    L.log("PAGE " .. PAGE)
+    return
+  end
   if patched or not STR then return end
   patched = true
   local t = STRINGS[TABLE_OF[SCENE] or error("warp.lua: scene " .. SCENE .. " has no string table")]
@@ -87,6 +120,12 @@ end
 
 local selecting = false
 if S then
+  if PAGE and SCENE == "save_done" then
+    L.on_exec(0x800B361C, function()
+      local gpr = PCSX.getRegisters().GPR.n
+      gpr.a0, gpr.a1 = 0x800124BC + 20, 3
+    end)
+  end
   -- main state dispatcher, after `lbu v0, state`: override v0 and the state byte together
   local function go(s)
     set(STATE, s)
@@ -165,6 +204,6 @@ L.on_frame(function()
         last = ok
       end
     end
-    if frame == entered + S.settle then L.stop() end
+    if frame == entered + (SETTLE or S.settle) then L.stop() end
   end
 end)
