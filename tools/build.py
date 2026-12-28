@@ -62,8 +62,21 @@ def make_cue(text, track=OUT_BIN):
     return re.sub(r'FILE "([^"]+)"', repl, text)
 
 
+def english(tree):
+    """The edit for build_track1: the redrawn TIMs, then the English text in the executable."""
+    import gfx  # Pillow and NumPy: not needed for an identity build
+    import lettering
+
+    for path, data in gfx.redraw().items():
+        target = tree / path
+        if target.stat().st_size != len(data):
+            raise ValueError(f"{path}: redraw changed the file size")
+        target.write_bytes(data)
+    lettering.patch(tree, lettering.english(), packed=True)
+
+
 def main():
-    build_track1(OUT_BIN)
+    build_track1(OUT_BIN, english)
     OUT_CUE.write_text(make_cue(CUE.read_text(encoding="utf-8")), encoding="utf-8", newline="\r\n")
     print(f"built {OUT_CUE.relative_to(ROOT)}")
 

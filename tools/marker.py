@@ -101,8 +101,8 @@ def check_roll(lines):
         for text, expected in list(pending.items()):
             w = 8 * len(text)
             x = (320 - w) // 2
-            # Left bracket's first white pixel.
-            for y in np.flatnonzero((image[:, x + 1] == palette[0]).all(axis=1)):
+            # The first lit pixel of the top row is white.
+            for y in np.flatnonzero((image[:, x + expected[0].argmax()] == palette[0]).all(axis=1)):
                 if y < 2 or y + 14 > len(image):
                     continue
                 ink = (image[y:y+12, x:x+w] == palette[:, None, :]).all(axis=2)

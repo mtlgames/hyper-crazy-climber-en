@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 7. Insert, fit, check, not started. Phases 0–6 passed 2026-12-28.
+- **Phase:** 8. QA in the emulator, not started. Phases 0–6 passed 2026-12-28, phase 7 on 2026-12-29.
 - **Done:** repo, emulator and tools wired; recon in `docs/re/` (47 fixed Shift-JIS strings in the EXE drawn with the
   BIOS font; the rest of the Japanese is in plain TIM images; no speech needing subtitles; no earlier patch).
   Debug tool: `tools/debug/warp.lua` + `scenes.tsv` reach 27 screens from a cold boot, and `--var STR=n` shows any of
@@ -13,20 +13,19 @@ Updated at the end of every session. Keep it to what the next session needs; his
   `tools/gfx.py` redraws the 16 TIMs (`docs/re/graphics.md`). Codex reviewed the lines, both story chapters and the
   redraws; the second round had no Critical or Important findings (`tools/review.py`). After it only the metal
   background of the slot panel changed; phase 8 looks at that panel again anyway.
-  **The standard build is still the identity build: none of the English is on the disc yet.**
-- **Next:** phase 7.
-  1. In `build.py`'s `main`, pass an edit that writes `gfx.redraw()` into the tree and calls `lettering.patch` with the
-     lines from `script/` (split staff entries at `|`).
-  2. The names are too long for `lettering.STAFF`. Keep that layout for the marker and add a packed one for the English:
-     the 24 names fit in 12 of the 14 texture rows (`docs/re/text.md`). Update `export_boxes` and `docs/boxes.tsv` to match.
-  3. Check with `boxes.py`, `romdiff.py` ranges and a cold boot of config, card, credits, player select, slot and map.
-  Set the phase's check in `docs/status.json`. `docs/polish.md` is fully ticked.
+  Phase 7: `tools/build.py` now ships the English (text and the 16 TIMs), with the staff names packed into new
+  texture rows. `tests/test_english.py` checks that nothing else on the disc changed (`tools/allowed.txt`) and that
+  the lines fit their boxes. All 27 warp scenes boot on the English build (`work/states/` is from it now), and all
+  24 names were pixel-matched on the credit roll.
+- **Next:** phase 8. Set its check to `python -X utf8 tools/skill.py qa_gate.py check work/qa/manifest.tsv
+  work/qa/verdicts`, tour the scenes, dialogue crops at `--zoom 2`, visual-QA verdicts from codex (`review_agent.py`),
+  stress saves, `textcover.py`.
 - **For later:** the signs `FALLING ROCKS!` (stage 1) and `↑AHEAD…!!` (stage 6) are above the stage start, so phase 8
   needs to scroll or climb to shoot them. The slot's MISS plate and the bonus tag need a play or a poke too. Use the
   credits palette fix in `tools/lettering.py` (see `docs/re/debug.md`). The teaser (`BG_2_T*`) is never shown by the
   retail game; D5 still says to redraw it, and the `teaser` warp shows it. README still has template placeholders.
-- **Not checked:** keyboard input in the emulator's window (this run is unattended and headless). The redraws have only
-  been seen as images, not in the emulator.
+- **Not checked:** keyboard input in the emulator's window (this run is unattended and headless). In the emulator so far:
+  player select, slot panel, map footer and teaser; not yet the MISS plate, bonus tag or the two signs.
 - **Open bugs:** none
 - **Waiting on the user** (not blocking; the current choice stands until told otherwise):
   - The staff names are read the usual way (e.g. 一輝 = Kazuki, 美芳 = Miyoshi); no source confirms them. MobyGames has a

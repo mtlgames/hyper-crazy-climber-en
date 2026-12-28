@@ -69,8 +69,9 @@ and uses the retail sprite UVs to extract just the displayed part of each staff 
   Translate the A and B fields separately. If a full name needs more space, redistribute the 32 cells
   or repack the names across rows and check the changed layout on the roll.
 - The translated names don't fit `STAFF`: seven are longer than their cells. A sprite can point at any row
-  (its `v`), so repack them. First-fit decreasing puts all 24 (352 letters, longest 24) in 12 of the
-  14 rows, whatever slot each name came from.
+  (its `v`), so the English build packs them (`lettering.pack`, `patch(..., packed=True)`): first-fit
+  decreasing puts all 24 (352 letters, longest 24) in 12 of the 14 rows, so a slot no longer holds the
+  names it held in Japanese. All 24 were matched pixel for pixel on the roll of the English build.
 - `script/` writes the buttons as △ ○ × □. `lettering.encode` maps them to four reused ASCII glyphs.
 
 The marker check matches foreground pixels against the font after expansion, including the last

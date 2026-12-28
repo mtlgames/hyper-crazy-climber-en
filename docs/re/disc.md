@@ -23,9 +23,10 @@ It compares the bytes after track 1 with tracks 2–18 in cue order before trimm
 image to 136,956,960 bytes. The generated cue keeps the original indexes and reads audio from `rom/`.
 
 `python -X utf8 -m pytest -q tests/test_build.py::test_identity` compares every byte of the rebuilt
-data track with the dump. For insertion, pass a function as `edit` to `build_track1` in `main`.
-It receives the unpacked directory containing `SLPS_002.48`. Keep the default free of edits for
-the identity test. `test_repack_uses_edited_tree` verifies that the packed EXE reflects an edit there.
+data track with the dump. `build.english` is the `edit` that `main` passes to `build_track1`: it gets
+the unpacked directory containing `SLPS_002.48`, writes the redrawn TIMs and patches the EXE. Keep the
+default free of edits for the identity test. `tests/test_english.py` checks that only those files'
+sectors differ from the dump, and `tools/allowed.txt` lists every EXE byte that may change.
 
 ## Speech (no subtitles needed)
 

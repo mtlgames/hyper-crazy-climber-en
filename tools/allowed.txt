@@ -1,0 +1,25 @@
+# Every SLPS_002.48 byte the English build may change: file offsets, inclusive (RAM - 0x8000F800).
+16C4-1903    # 16 config and sound test slots
+242C-2623    # 14 staff slots
+2A58-2CBB    # 17 memory card slots
+# x of the 16 config records (20 bytes each from 0x1904, +8)
+190C-190D
+1920-1921
+1934-1935
+1948-1949
+195C-195D
+1970-1971
+1984-1985
+1998-1999
+19AC-19AD
+19C0-19C1
+19D4-19D5
+19E8-19E9
+19FC-19FD
+1A10-1A11
+1A24-1A25
+1A38-1A39
+273C-281F    # credit roll: (scroll tick, screen x) pairs
+A196C-A19EF  # glyph lookup hook, 0x800B116C
+A2020-A239F  # font and scratch, 0x800B1820
+DF764-DFA03  # 24 staff sprite descriptors, 28 bytes each
