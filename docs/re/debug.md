@@ -93,6 +93,19 @@ python -X utf8 tools/skill.py vqa.py codex <chunk files> --verdicts work/qa/verd
 python -X utf8 tools/skill.py qa_gate.py check work/qa/manifest.tsv work/qa/verdicts --polish docs/polish.md
 ```
 
+## Playable stage starts
+
+For screenshots the cold stage warp skips the title menu. Both discs then show zero spare lives and
+ignore the hand controls. For a playtest, start New Game first. From the current build's title_menu
+state, these commands choose the default character, save the initialized map, enter the bonus round
+and move the climber. Substitute `stage1` through `stage7` for `bonus` to practice a stage.
+
+```
+python -X utf8 tools/skill.py emu.py build/hyper-crazy-climber_en.cue --out work/rc/new_map --state-in work/states/title_menu.sstate --route-str "10 -;6 circle;590 -;6 circle;680 -" --state-out work/rc/new_map.sstate
+python -X utf8 tools/skill.py emu.py build/hyper-crazy-climber_en.cue --out work/rc/new_bonus --state-in work/rc/new_map.sstate --script tools/debug/warp.lua --var "SCENE='bonus'" --debugger --frames 3000 --state-out work/rc/new_bonus.sstate
+python -X utf8 tools/skill.py emu.py build/hyper-crazy-climber_en.cue --out work/rc/new_bonus_move --state-in work/rc/new_bonus.sstate --route-str "20 up+cross;20 down+triangle;20 up+cross;20 down+triangle;10 -"
+```
+
 ## Not covered
 
 - State 4.

@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release, not started. Phases 0–6 passed 2026-12-28, phases 7 and 8 on 2026-12-29.
+- **Phase:** 9. Release passed 2026-12-29. All phases complete. Version 1.0 is built locally and unpublished.
 - **Done:** repo, emulator and tools wired; recon in `docs/re/` (47 fixed Shift-JIS strings in the EXE drawn with the
   BIOS font; the rest of the Japanese is in plain TIM images; no speech needing subtitles; no earlier patch).
   Debug tool: `tools/debug/warp.lua` + `scenes.tsv` reach 40 screens from a cold boot, and `--var STR=n` shows any of
@@ -28,15 +28,19 @@ Updated at the end of every session. Keep it to what the next session needs; his
   `script/` pixel by pixel; every redrawn picture has a close-up; codex passed all 99 sheets. It caught one real
   mistake (a comma splice in the sound test help), and the type 3 controller help was reworded. The same chapter then
   passed a new story review. Blank, full and saved memory cards and the highest score were tried as stress cases.
-- **Next:** phase 9. Copy `assets/release.py` into `tools/`, fill in the README (it still has template placeholders),
-  run the agent playtest and commit the 4 screenshots. If the text or build changes, repeat the tour and visual QA
-  (`docs/re/debug.md`, "Screen tour and visual QA").
-- **For later:** the playtest needs working climbing input: two pad probes (controller types 1 and 2) did not move the
-  climber; try the exact button pattern from the config help first. The teaser (`BG_2_T*`) is never shown by the
-  retail game; the `teaser` warp shows it.
-- **Disk:** C: was nearly full on 2026-12-29 (0.3 to 4 GB free, changing by itself; this repo's `work/` is about 2.5 GB).
-  Two test runs failed only because of that ("Cannot open or create output image file"). Check `df` before a build or test.
-- **Not checked:** keyboard input in the emulator's window (this run is unattended and headless); stage play itself.
+  Phase 9: three agents played the candidate. All reports resolved in `docs/bugs.md`. New Game initializes the
+  controls. The cold stage shortcut skips that step on both discs. From the initialized map, Type 2 climbing worked
+  on all seven stages and in the bonus round (`docs/re/debug.md`). The unused teaser needs a warp.
+  Four page screenshots committed. `python -X utf8 tools/release.py --version 1.0 --force` passed 33 tests,
+  lint, smoke, Japanese scan, both QA manifests, scope (0 scenes), text coverage (47/47), widths, debug check,
+  clean reapplication, patch audit and ZIP check. The command replaces local v1.0 outputs for harness reruns.
+  `release/hyper-crazy-climber_en_v1.0.zip` contains just the xdelta and README. Track 1 SHA-1
+  `d3af99544b5964e054ddf8d468668bfc94b36276` (CRC32 E462CA9B). Boot `build/hyper-crazy-climber_en.cue`.
+  A second cold boot from the copied retail cue passed after applying the ZIP's README command (`work/qa/zip-smoke`).
+- **Next:** no further phase. Keep the release local. Repeat the tour and reviews on changes as in `docs/re/debug.md`.
+- **Disk:** free space fluctuates on C:. `tools/check.py` runs suites one at a time below 4 GiB free.
+- **Not checked:** a full clear, two-controller play, keyboard input in the GUI and audio playback. The gates cover
+  the surveyed text and scenes only. Main state 4 is unidentified.
 - **Open bugs:** none
 - **Waiting on the user** (not blocking; the current choice stands until told otherwise):
   - The staff names are read the usual way (e.g. 一輝 = Kazuki, 美芳 = Miyoshi); no source confirms them. MobyGames has a

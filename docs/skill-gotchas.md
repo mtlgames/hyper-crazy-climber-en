@@ -15,3 +15,5 @@ One line each: the reference file it belongs in, then the fact.
 - emulator-qa.md §Visual QA: codex misread small pixel letters (an H "missing its upright") on a full-frame sheet and passed them on a 4x close-up: give each redrawn picture its own `sheet.py --crop --zoom 4` sheet.
 - emulator-qa.md §Debug tool: warping straight into a memory card window skips the game's own card read, so a saved card looks empty. Go in through the title menu.
 - platform-ps1.md: mkpsxiso "Cannot open or create output image file" during tests meant a full disk (2 GB free; each build test writes several disc images), not a bad build.
+- emulator-qa.md §Agent playtest: a warp can skip initialization of lives and hand controls even with a working pause button. Reach the map via New Game and warp from that state for playable starts.
+- pipeline.md §Release: qa_gate.py scope returns 0 even with scenes listed. Check stdout for scene rows (the count goes to stderr).

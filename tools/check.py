@@ -1,7 +1,8 @@
-"""check.py: the one-command check (the pre-commit hook runs it): every test file and the text lint. The steps are
-independent, so they run side by side. Exit 1 if any fails."""
+"""Run every test file and the text lint. Serialize disc builds on a nearly full drive."""
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,6 +14,16 @@ def steps():
 
 
 def main():
+    # Three suites can each unpack and repack an entire disc at the same time.
+    if shutil.disk_usage(tempfile.gettempdir()).free < 4 * 1024**3:
+        print("Less than 4 GiB of temporary space, running checks one at a time", flush=True)
+        failed = False
+        for step in steps():
+            if step[:2] == ["-m", "pytest"]:
+                step += ["-o", "tmp_path_retention_policy=failed"]
+            result = subprocess.run([sys.executable, "-X", "utf8", *step], cwd=ROOT, stdin=subprocess.DEVNULL)
+            failed |= result.returncode != 0
+        return int(failed)
     procs = [(s, subprocess.Popen([sys.executable, "-X", "utf8", *s], cwd=ROOT, stdin=subprocess.DEVNULL,
                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8"))
              for s in steps()]
