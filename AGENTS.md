@@ -6,7 +6,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Build:    `python -X utf8 tools/build.py`        -> build/hyper-crazy-climber_en.cue + .bin (checks the dump against `rom.sha1` first; the audio tracks are read from `rom/`)
 - Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 tools/skill.py emu.py build/hyper-crazy-climber_en.cue --out work/qa/smoke --route tools/routes/boot.txt --smoke`
-- Warp:     phase 2 adds `tools/debug/warp.lua` and `tools/debug/scenes.tsv`; never ask the user to play to a scene
+- Warp:     `python -X utf8 tools/skill.py emu.py build/hyper-crazy-climber_en.cue --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='stage3'" --debugger --frames 14000` (scenes, string viewer and the all-scene regen: `docs/re/debug.md`); never ask the user to play to a scene
 - Release:  `python -X utf8 tools/release.py --version X.Y` (added in phase 9: patch + verify; never publish without the user)
 - Clean:    `python -X utf8 tools/skill.py clean.py` (lists rebuildable/downloadable files; `--yes` deletes)
 - Once per clone: `git config core.hooksPath tools/hooks`

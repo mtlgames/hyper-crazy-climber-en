@@ -18,11 +18,11 @@ SLPS-00248, Nichibutsu, 1996. Track 1 is data (MODE2/2352), tracks 2-18 CD audio
 phrases on music (ご視聴ありがとうございました, ED, BGM, the same line on movies sharing one soundtrack). Tracks
 2-13 (long BGM) and the VAB sound effects were not transcribed; listen there only if a scene turns out to talk.
 
-## Debug menu (guess: not yet run)
+## Debug menu (not run)
 
 Function 0x80014458 prints "round_1 select o / round_2 select x / round_3 select [] / round_4 select A /
 slot select r1" (strings at 0x80010AB8) and reads the pad, then dispatches through a jump table at 0x80010B20.
-Nothing calls it. It is the first thing to try for the phase-2 warp.
+Nothing calls it. The warp tool (`debug.md`) did not need it.
 
 ## Earlier patches
 

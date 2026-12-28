@@ -15,7 +15,7 @@ Survey: every TIM rendered with CLUT 0 (`tools/tim.py`), one frame per second of
 | `ST_1..ST_6/BONUS_S*.TIM` | 10000点 | bonus stage score tag |
 | `ST_1/YAMA_A.TIM` | 落石注意! (wooden sign) | stage 1 scenery |
 | `ST_6/CRY_A.TIM` | ↑この先,…!! (vertical road-style sign, partly cut by the tile layout: read it in-game) | stage 6 scenery |
-| `TITLE/BG_2_T1.TIM` + `BG_2_T2.TIM` | ただ今、絶好調開発中! / 乞う御期待 / 2月中旬発売予定 / もうちょっと待っとってー | "coming soon" teaser; find out whether the retail game ever shows it |
+| `TITLE/BG_2_T1.TIM` + `BG_2_T2.TIM` | ただ今、絶好調開発中! / 乞う御期待 / 2月中旬発売予定 / もうちょっと待っとってー | "coming soon" teaser; unused (only caller 0x80059658 is never called; `teaser` warp shows it) |
 
 ## Already English (no work)
 

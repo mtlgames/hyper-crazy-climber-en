@@ -14,4 +14,5 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 |---|---|---|
 | `disc.md` | disc layout, file formats, audio, debug menu, prior patches | verified from the dump; debug menu use is a guess |
 | `text.md` | EXE text: encoding, font, records, draw path, free space, plan | static analysis; nothing run in-game yet |
-| `graphics.md` | every Japanese element drawn as graphics | static sweep of all TIMs and movies; on-screen use not yet toured |
+| `graphics.md` | every Japanese element drawn as graphics | static sweep of all TIMs and movies; most seen on screen with the warps |
+| `debug.md` | main state machine, warp tool, scene list, string viewer | verified by `scene_states.py regen` |
