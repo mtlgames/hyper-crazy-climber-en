@@ -12,6 +12,21 @@ SLPS-00248, Nichibutsu, 1996. Track 1 is data (MODE2/2352), tracks 2-18 CD audio
 - `SOUND/`: sound effects (VAB).
 - `TITLE/KAIHATU.DOC`: a developer's joke note, not used by the game. `TITLE/TRACK1_E.TXT`: empty.
 
+## Identity build (verified)
+
+The primary volume descriptor at LBA 16 counts all 177,882 sectors, including audio. Repacking just
+track 1 with mkpsxiso 2.30 sets the count to 58,230. Only that sector differs (volume space size
+at raw sector offset 104 and the corresponding EDC/ECC).
+
+`tools/build.py` unpacks the original cue in a fresh temporary directory and packs the full disc.
+It compares the bytes after track 1 with tracks 2–18 in cue order before trimming the temporary
+image to 136,956,960 bytes. The generated cue keeps the original indexes and reads audio from `rom/`.
+
+`python -X utf8 -m pytest -q tests/test_build.py::test_identity` compares every byte of the rebuilt
+data track with the dump. For insertion, pass a function as `edit` to `build_track1` in `main`.
+It receives the unpacked directory containing `SLPS_002.48`. Keep the default free of edits for
+the identity test. `test_repack_uses_edited_tree` verifies that the packed EXE reflects an edit there.
+
 ## Speech (no subtitles needed)
 
 `tools/listen.py` (whisper small, VAD off) over all 22 movies and CD tracks 14-18 heard only its usual phantom
