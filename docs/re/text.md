@@ -5,17 +5,33 @@ header 0x800, t_size 0xF9000, entry 0x800B5874). No other file holds text string
 
 ## Encoding and strings (verified: decoded from the dump)
 
-- Shift-JIS, fullwidth only. Each string is 32 bytes (16 glyphs = 256 px, the screen width), padded with
-  ideographic spaces (0x8140), then NUL-terminated in a 36-byte slot. No control codes.
+- Shift-JIS (CP932 mapping), fullwidth only. Each string is 32 bytes (16 glyphs = 256 px, the screen width),
+  padded with ideographic spaces (0x8140), followed by a NUL and three zero bytes. No control codes.
+  Each range below includes all 36 bytes per slot and ends just before the first pointer record.
 
 | File offset | Count | What | Pointer table (RAM) |
 |---|---|---|---|
-| 0x16C4-0x1900 | 16 | controller type and sound test help | 0x80011104 |
-| 0x242C-0x2620 | 14 | staff names (credits) | 0x80011E24 |
-| 0x2A58-0x2CB8 | 17 | memory card messages (one is listed twice) | 0x800124BC |
+| 0x16C4–0x1903 | 16 | controller type and sound test help | 0x80011104 |
+| 0x242C–0x2623 | 14 | staff names (credits) | 0x80011E24 |
+| 0x2A58–0x2CBB | 17 | memory card messages (one is listed twice) | 0x800124BC |
 | 0x285C (64 bytes) | 1 | "ＨＹＰＥＲ　ＣＲＡＺＹ　ＣＬＩＭＢＥＲ", looks like the memory card save title | none found (guess) |
 
 The save title is read by the BIOS memory card screen and is already English: leave it.
+
+## Extraction (verified by `python -X utf8 -m pytest -q tests/test_extract.py`)
+
+`python -X utf8 tools/extract.py config` prints a fresh JSON bank to stdout and leaves existing translations
+alone. The three banks in `script/` follow the string viewer's order, with `config` at STR 0–15, `staff` at
+16–29 and `memcard` at 30–46. Each `id` is the slot's hexadecimal EXE file offset. Each `ptr` lists the
+file offsets of the pointer fields. The save failure at 2B30 has two references, 0x2D44 and 0x2DD0.
+`jp` retains the original spacing. The target field defaults to `en` (`--lang` selects another).
+`max` is the 32-byte payload capacity. Measure the actual on-screen width in phase 5.
+
+`tbl/jp.tbl` maps the two-byte codes present in these slots. The tests decode and re-encode each line,
+rebuild all 1,692 bytes including terminators and padding, and verify all 48 pointer fields. A separate
+scan at every EXE byte for 16 fullwidth codes followed by four zeros also matches the second half of the
+save title at 0x287C. The test checks the full title separately. A disc-wide search for each padded line
+found no copies outside the EXE. Graphics and the unused `TITLE/KAIHATU.DOC` are outside this test.
 
 ## Pointer format (verified by `tools/recon_check.py`: all 47 strings above are reached by these records)
 

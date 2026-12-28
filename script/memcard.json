@@ -1,0 +1,207 @@
+[
+ {
+  "id": "2A58",
+  "ptr": [
+   "0x2CCC"
+  ],
+  "jp": "メモリーカードを接続して下さい。",
+  "en": "",
+  "max": 32,
+  "box": "memcard",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "2A7C",
+  "ptr": [
+   "0x2CE0"
+  ],
+  "jp": "メモリーカードが初期化されていま",
+  "en": "",
+  "max": 32,
+  "box": "memcard",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "2AA0",
+  "ptr": [
+   "0x2CF4"
+  ],
+  "jp": "せん。初期化しますか？　　　　　",
+  "en": "",
+  "max": 32,
+  "box": "memcard",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "2AC4",
+  "ptr": [
+   "0x2D08"
+  ],
+  "jp": "はい…○ボタン　いいえ…×ボタン",
+  "en": "",
+  "max": 32,
+  "box": "memcard",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "2AE8",
+  "ptr": [
+   "0x2D1C"
+  ],
+  "jp": "メモリーカード初期化中…。　　　",
+  "en": "",
+  "max": 32,
+  "box": "memcard",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "2B0C",
+  "ptr": [
+   "0x2D30"
+  ],
+  "jp": "空きブロックが足りません。　　　",
+  "en": "",
+  "max": 32,
+  "box": "memcard",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "2B30",
+  "ptr": [
+   "0x2D44",
+   "0x2DD0"
+  ],
+  "jp": "セーブは失敗しました。　　　　　",
+  "en": "",
+  "max": 32,
+  "box": "memcard",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "2B54",
+  "ptr": [
+   "0x2D58"
+  ],
+  "jp": "不要なデータをメモリーカード管理",
+  "en": "",
+  "max": 32,
+  "box": "memcard",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "2B78",
+  "ptr": [
+   "0x2D6C"
+  ],
+  "jp": "画面で削除か、別のメモリーカード",
+  "en": "",
+  "max": 32,
+  "box": "memcard",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "2B9C",
+  "ptr": [
+   "0x2D80"
+  ],
+  "jp": "を接続して下さい。　　　　　　　",
+  "en": "",
+  "max": 32,
+  "box": "memcard",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "2BC0",
+  "ptr": [
+   "0x2D94"
+  ],
+  "jp": "メモリカードに書き込み中…。　　",
+  "en": "",
+  "max": 32,
+  "box": "memcard",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "2BE4",
+  "ptr": [
+   "0x2DA8"
+  ],
+  "jp": "メモリカードにセーブ中…。　　　",
+  "en": "",
+  "max": 32,
+  "box": "memcard",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "2C08",
+  "ptr": [
+   "0x2DBC"
+  ],
+  "jp": "セーブを終了しました。　　　　　",
+  "en": "",
+  "max": 32,
+  "box": "memcard",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "2C2C",
+  "ptr": [
+   "0x2DE4"
+  ],
+  "jp": "ロードは失敗しました。　　　　　",
+  "en": "",
+  "max": 32,
+  "box": "memcard",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "2C50",
+  "ptr": [
+   "0x2DF8"
+  ],
+  "jp": "セーブデータが見当たりません。　",
+  "en": "",
+  "max": 32,
+  "box": "memcard",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "2C74",
+  "ptr": [
+   "0x2E0C"
+  ],
+  "jp": "メモリーカードをロード中…。　　",
+  "en": "",
+  "max": 32,
+  "box": "memcard",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "2C98",
+  "ptr": [
+   "0x2E20"
+  ],
+  "jp": "ロードを終了しました。　　　　　",
+  "en": "",
+  "max": 32,
+  "box": "memcard",
+  "status": "new",
+  "notes": ""
+ }
+]

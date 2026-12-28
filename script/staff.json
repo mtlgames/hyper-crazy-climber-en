@@ -1,0 +1,170 @@
+[
+ {
+  "id": "242C",
+  "ptr": [
+   "0x2634"
+  ],
+  "jp": "田中　　孝則　熊本　　浩之　　　",
+  "en": "",
+  "max": 32,
+  "box": "staff",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "2450",
+  "ptr": [
+   "0x2648"
+  ],
+  "jp": "国森　　政嗣　高橋ＷＲＸ克志　　",
+  "en": "",
+  "max": 32,
+  "box": "staff",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "2474",
+  "ptr": [
+   "0x265C"
+  ],
+  "jp": "りゃんた　　ろばお　大森　　英人",
+  "en": "",
+  "max": 32,
+  "box": "staff",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "2498",
+  "ptr": [
+   "0x2670"
+  ],
+  "jp": "ＡＭＩＧＯ　　ＳＥＭＢＡ　　　　",
+  "en": "",
+  "max": 32,
+  "box": "staff",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "24BC",
+  "ptr": [
+   "0x2684"
+  ],
+  "jp": "辻内　　博幸　宇野　　一輝　　　",
+  "en": "",
+  "max": 32,
+  "box": "staff",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "24E0",
+  "ptr": [
+   "0x2698"
+  ],
+  "jp": "世界最速の秀ＺＺＲ　ＳＴＡＦＦ　",
+  "en": "",
+  "max": 32,
+  "box": "staff",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "2504",
+  "ptr": [
+   "0x26AC"
+  ],
+  "jp": "す～ぱ～坂井ん？中林　　美芳　　",
+  "en": "",
+  "max": 32,
+  "box": "staff",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "2528",
+  "ptr": [
+   "0x26C0"
+  ],
+  "jp": "井野　　雅美　奥田　　ヒロタカ　",
+  "en": "",
+  "max": 32,
+  "box": "staff",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "254C",
+  "ptr": [
+   "0x26D4"
+  ],
+  "jp": "うしろの　　まつり　笠井　　勲　",
+  "en": "",
+  "max": 32,
+  "box": "staff",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "2570",
+  "ptr": [
+   "0x26E8"
+  ],
+  "jp": "榎本　　恵　田里　　英司　　　　",
+  "en": "",
+  "max": 32,
+  "box": "staff",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "2594",
+  "ptr": [
+   "0x26FC"
+  ],
+  "jp": "堀川　　和良　Ｏ　Ｍ　Ｔ　　　　",
+  "en": "",
+  "max": 32,
+  "box": "staff",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "25B8",
+  "ptr": [
+   "0x2710"
+  ],
+  "jp": "小林　君　下山　　たけし　　　　",
+  "en": "",
+  "max": 32,
+  "box": "staff",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "25DC",
+  "ptr": [
+   "0x2724"
+  ],
+  "jp": "ＡＭＩＧＯ　ＳＥＭＢＡ　Ｊｒ．　",
+  "en": "",
+  "max": 32,
+  "box": "staff",
+  "status": "new",
+  "notes": ""
+ },
+ {
+  "id": "2600",
+  "ptr": [
+   "0x2738"
+  ],
+  "jp": "ＹＯＳＩＫＯ　　ＹＯＳＨＩＤＡ　",
+  "en": "",
+  "max": 32,
+  "box": "staff",
+  "status": "new",
+  "notes": ""
+ }
+]
