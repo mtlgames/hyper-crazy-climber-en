@@ -18,6 +18,7 @@ def test_printable_font_and_padding():
     assert not any(row & 1 for row in data)  # shadow fits
     assert len({bytes(data[i:i+9]) for i in range(0, len(data), 9)}) == 95
     assert lettering.encode("odd", 16) == b"odd" + b" " * 13
+    assert lettering.encode("△○×□", 5) == b"^`{} "  # their glyphs are drawn as the buttons
     for bad in ("A" * 27, "a\nb", "A\0", "é", "Ｘ"):
         with pytest.raises(ValueError):
             lettering.encode(bad, 26)

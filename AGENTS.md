@@ -6,6 +6,8 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Build:    `python -X utf8 tools/build.py`        -> build/hyper-crazy-climber_en.cue + .bin (checks the dump against `rom.sha1` first; the audio tracks are read from `rom/`)
 - Markers:  `python -X utf8 tools/marker.py` -> build/marker.cue + .bin, cold-boot pixel and width checks. Requires Pillow, NumPy and `python tools/skill.py fetch_emu.py armips --version v0.11.0` (also needed by tests).
 - Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this)
+- Graphics: `python -X utf8 tools/gfx.py` -> work/gfx/en/ (JP and EN pictures, zoomed pairs c1-c8.png; wording in `script/graphics.json`)
+- Review:   `python -X utf8 tools/batches.py chapters`, `... batches.py pairs b001 --out work/review/b001.txt`, `tools/gfx.py`, then `python -X utf8 tools/review.py` (lines, story, art by codex)
 - Smoke:    `python -X utf8 tools/skill.py emu.py build/hyper-crazy-climber_en.cue --out work/qa/smoke --route tools/routes/boot.txt --smoke`
 - Warp:     `python -X utf8 tools/skill.py emu.py build/hyper-crazy-climber_en.cue --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='stage3'" --debugger --frames 14000` (scenes, string viewer and the all-scene regen: `docs/re/debug.md`); never ask the user to play to a scene
 - Release:  `python -X utf8 tools/release.py --version X.Y` (added in phase 9: patch + verify; never publish without the user)

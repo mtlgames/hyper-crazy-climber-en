@@ -5,10 +5,10 @@
    "0x1914"
   ],
   "jp": "コントローラの設定です。　　　　",
-  "en": "",
+  "en": "Controller settings.",
   "max": 32,
   "box": "config",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -17,10 +17,10 @@
    "0x1928"
   ],
   "jp": "セーブ時に保存されます。　　　　",
-  "en": "",
+  "en": "Saved with your progress.",
   "max": 32,
   "box": "config",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -29,10 +29,10 @@
    "0x193C"
   ],
   "jp": "タイプ１はイージー型で　　　　　",
-  "en": "",
+  "en": "Type 1 (Easy):",
   "max": 32,
   "box": "config",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -41,10 +41,10 @@
    "0x1950"
   ],
   "jp": "左手は×、右手は○ボタン　　　　",
-  "en": "",
+  "en": "Left hand ×, right hand ○.",
   "max": 32,
   "box": "config",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -53,10 +53,10 @@
    "0x1964"
   ],
   "jp": "左右移動は方向キー　　　　　　　",
-  "en": "",
+  "en": "D-pad moves left or right.",
   "max": 32,
   "box": "config",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -65,10 +65,10 @@
    "0x1978"
   ],
   "jp": "タイプ２は標準型で　　　　　　　",
-  "en": "",
+  "en": "Type 2 (Standard):",
   "max": 32,
   "box": "config",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -77,10 +77,10 @@
    "0x198C"
   ],
   "jp": "左手は方向キー　　　　　　　　　",
-  "en": "",
+  "en": "Left hand on the D-pad,",
   "max": 32,
   "box": "config",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -89,10 +89,10 @@
    "0x19A0"
   ],
   "jp": "右手は△○×□ボタン。　　　　　",
-  "en": "",
+  "en": "right hand on △○×□.",
   "max": 32,
   "box": "config",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -101,10 +101,10 @@
    "0x19B4"
   ],
   "jp": "タイプ３はアーケード型で　　　　",
-  "en": "",
+  "en": "Type 3 (Arcade):",
   "max": 32,
   "box": "config",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -113,10 +113,10 @@
    "0x19C8"
   ],
   "jp": "左手はコントローラ１、　　　　　",
-  "en": "",
+  "en": "Left: Controller 1 D-pad,",
   "max": 32,
   "box": "config",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -125,10 +125,10 @@
    "0x19DC"
   ],
   "jp": "右手は２の方向キー。　　　　　　",
-  "en": "",
+  "en": "right: Controller 2 D-pad.",
   "max": 32,
   "box": "config",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -137,10 +137,10 @@
    "0x19F0"
   ],
   "jp": "ＢＧＭと効果音のテストが　　　　",
-  "en": "",
+  "en": "Test the music and",
   "max": 32,
   "box": "config",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -149,10 +149,10 @@
    "0x1A04"
   ],
   "jp": "行えます。　　　　　　　　　　　",
-  "en": "",
+  "en": "sound effects here.",
   "max": 32,
   "box": "config",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -161,10 +161,10 @@
    "0x1A18"
   ],
   "jp": "○ボタンは曲スタートで　　　　　",
-  "en": "",
+  "en": "○ button plays a track,",
   "max": 32,
   "box": "config",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -173,10 +173,10 @@
    "0x1A2C"
   ],
   "jp": "×ボタンは曲ストップ。　　　　　",
-  "en": "",
+  "en": "× button stops it.",
   "max": 32,
   "box": "config",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -185,10 +185,10 @@
    "0x1A40"
   ],
   "jp": "モードを終了します。　　　　　　",
-  "en": "",
+  "en": "Exit this mode.",
   "max": 32,
   "box": "config",
-  "status": "new",
+  "status": "done",
   "notes": ""
  }
 ]

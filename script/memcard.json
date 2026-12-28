@@ -5,10 +5,10 @@
    "0x2CCC"
   ],
   "jp": "メモリーカードを接続して下さい。",
-  "en": "",
+  "en": "Please insert a memory card.",
   "max": 32,
   "box": "memcard",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -17,10 +17,10 @@
    "0x2CE0"
   ],
   "jp": "メモリーカードが初期化されていま",
-  "en": "",
+  "en": "This memory card is not",
   "max": 32,
   "box": "memcard",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -29,10 +29,10 @@
    "0x2CF4"
   ],
   "jp": "せん。初期化しますか？　　　　　",
-  "en": "",
+  "en": "formatted. Format it now?",
   "max": 32,
   "box": "memcard",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -41,10 +41,10 @@
    "0x2D08"
   ],
   "jp": "はい…○ボタン　いいえ…×ボタン",
-  "en": "",
+  "en": "Yes: ○ button  No: × button",
   "max": 32,
   "box": "memcard",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -53,10 +53,10 @@
    "0x2D1C"
   ],
   "jp": "メモリーカード初期化中…。　　　",
-  "en": "",
+  "en": "Formatting memory card...",
   "max": 32,
   "box": "memcard",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -65,10 +65,10 @@
    "0x2D30"
   ],
   "jp": "空きブロックが足りません。　　　",
-  "en": "",
+  "en": "Not enough free blocks.",
   "max": 32,
   "box": "memcard",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -78,10 +78,10 @@
    "0x2DD0"
   ],
   "jp": "セーブは失敗しました。　　　　　",
-  "en": "",
+  "en": "Save failed.",
   "max": 32,
   "box": "memcard",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -90,10 +90,10 @@
    "0x2D58"
   ],
   "jp": "不要なデータをメモリーカード管理",
-  "en": "",
+  "en": "Delete unneeded data on the",
   "max": 32,
   "box": "memcard",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -102,10 +102,10 @@
    "0x2D6C"
   ],
   "jp": "画面で削除か、別のメモリーカード",
-  "en": "",
+  "en": "memory card management screen,",
   "max": 32,
   "box": "memcard",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -114,10 +114,10 @@
    "0x2D80"
   ],
   "jp": "を接続して下さい。　　　　　　　",
-  "en": "",
+  "en": "or insert another memory card.",
   "max": 32,
   "box": "memcard",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -126,10 +126,10 @@
    "0x2D94"
   ],
   "jp": "メモリカードに書き込み中…。　　",
-  "en": "",
+  "en": "Writing to memory card...",
   "max": 32,
   "box": "memcard",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -138,10 +138,10 @@
    "0x2DA8"
   ],
   "jp": "メモリカードにセーブ中…。　　　",
-  "en": "",
+  "en": "Saving to memory card...",
   "max": 32,
   "box": "memcard",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -150,10 +150,10 @@
    "0x2DBC"
   ],
   "jp": "セーブを終了しました。　　　　　",
-  "en": "",
+  "en": "Save complete.",
   "max": 32,
   "box": "memcard",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -162,10 +162,10 @@
    "0x2DE4"
   ],
   "jp": "ロードは失敗しました。　　　　　",
-  "en": "",
+  "en": "Load failed.",
   "max": 32,
   "box": "memcard",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -174,10 +174,10 @@
    "0x2DF8"
   ],
   "jp": "セーブデータが見当たりません。　",
-  "en": "",
+  "en": "No save data found.",
   "max": 32,
   "box": "memcard",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -186,10 +186,10 @@
    "0x2E0C"
   ],
   "jp": "メモリーカードをロード中…。　　",
-  "en": "",
+  "en": "Loading from memory card...",
   "max": 32,
   "box": "memcard",
-  "status": "new",
+  "status": "done",
   "notes": ""
  },
  {
@@ -198,10 +198,10 @@
    "0x2E20"
   ],
   "jp": "ロードを終了しました。　　　　　",
-  "en": "",
+  "en": "Load complete.",
   "max": 32,
   "box": "memcard",
-  "status": "new",
+  "status": "done",
   "notes": ""
  }
 ]

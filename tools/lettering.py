@@ -7,7 +7,9 @@ import disc
 from extract import BANKS, ROOT
 
 ARMIPS = ROOT / "tools/armips/armips.exe"
-SPRITES = 0xDF764  # width field of staff sprite 1; stride 28
+# Button symbols in script/ and the ASCII codes whose glyphs draw them (fonts/climber.txt).
+SYMBOLS = {"△": "^", "○": "`", "×": "{", "□": "}"}
+SPRITES = 0xDF764 # width field of staff sprite 1; stride 28
 # Each row is a 256px texture. List the sprite numbers in string order and
 # allocate the entire row, including the Japanese gaps, to their English names.
 STAFF = {
@@ -43,9 +45,10 @@ def font():
 
 
 def encode(text, cells):
-    if len(text) > cells or any(not 32 <= ord(c) <= 126 for c in text):
-        raise ValueError(f"expected at most {cells} printable ASCII characters: {text!r}")
-    return text.ljust(cells).encode("ascii")
+    raw = "".join(SYMBOLS.get(c, c) for c in text)
+    if len(raw) > cells or any(not 32 <= ord(c) <= 126 for c in raw):
+        raise ValueError(f"expected at most {cells} printable ASCII characters or button symbols: {text!r}")
+    return raw.ljust(cells).encode("ascii")
 
 
 def layout(data):

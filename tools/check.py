@@ -1,5 +1,5 @@
-"""check.py: the one-command check (the pre-commit hook runs it): the pytest suite, plus the text lint once script/ has
-batches. The steps are independent, so they run side by side. Exit 1 if any fails."""
+"""check.py: the one-command check (the pre-commit hook runs it): every test file and the text lint. The steps are
+independent, so they run side by side. Exit 1 if any fails."""
 import subprocess
 import sys
 from pathlib import Path
@@ -8,10 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def steps():
-    out = [["-m", "pytest", "-q", "tests"]]
-    if (ROOT / "tools" / "batches.py").exists():
-        out.append(["tools/batches.py", "check"])
-    return out
+    tests = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "tests").glob("test_*.py"))
+    return [["-m", "pytest", "-q", t] for t in tests] + [["tools/batches.py", "lint"]]
 
 
 def main():

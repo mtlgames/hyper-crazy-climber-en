@@ -1,0 +1,170 @@
+[
+ {
+  "id": "psel_intro",
+  "file": "CHRSEL/P_SELECT.TIM",
+  "jp": "プレイヤーを３つのタイプの中|から選んでください。",
+  "en": "Choose one of the three|player types.",
+  "box": "gfx",
+  "notes": "Player select, first help text."
+ },
+ {
+  "id": "psel_climber",
+  "file": "CHRSEL/P_SELECT.TIM",
+  "jp": "クライマー|スピードも耐久力も標準",
+  "en": "Climber|Average speed & endurance",
+  "box": "gfx",
+  "notes": "Endurance = hits taken before losing grip."
+ },
+ {
+  "id": "psel_bunny",
+  "file": "CHRSEL/P_SELECT.TIM",
+  "jp": "バニー|スピードはあるが耐久力はない",
+  "en": "Bunny|Fast, but low endurance",
+  "box": "gfx",
+  "notes": ""
+ },
+ {
+  "id": "psel_robot",
+  "file": "CHRSEL/P_SELECT.TIM",
+  "jp": "ロボット|耐久力はあるがスピードはない",
+  "en": "Robot|High endurance, but slow",
+  "box": "gfx",
+  "notes": ""
+ },
+ {
+  "id": "slot_title",
+  "file": "SLOT/SLOT_04.TIM",
+  "jp": "アイテムスロットへうえるかむ！",
+  "en": "Welcome to the Item Slot!",
+  "box": "gfx",
+  "notes": "The machine's own sign reads ITEM SLOT."
+ },
+ {
+  "id": "slot_help",
+  "file": "SLOT/SLOT_04.TIM",
+  "jp": "コイン１枚でスロットゲームを|１回プレイできます。|絵がそろうとアイテムや１ＵＰ|がもらえるよ！",
+  "en": "1 coin gets you 1 play on|the slot machine.|Line up matching pictures|to win items or a 1UP!",
+  "box": "gfx",
+  "notes": ""
+ },
+ {
+  "id": "slot_coin",
+  "file": "SLOT/SLOT_04.TIM",
+  "jp": "ボタンでコイン投入",
+  "en": "button: Insert coin",
+  "box": "gfx",
+  "notes": "After the triangle icon."
+ },
+ {
+  "id": "slot_ok",
+  "file": "SLOT/SLOT_04.TIM",
+  "jp": "ボタンで決定",
+  "en": "button: OK",
+  "box": "gfx",
+  "notes": "After the circle icon."
+ },
+ {
+  "id": "slot_quit",
+  "file": "SLOT/SLOT_04.TIM",
+  "jp": "ボタンでスロット終了",
+  "en": "button: Quit",
+  "box": "gfx",
+  "notes": "After the cross icon."
+ },
+ {
+  "id": "slot_miss",
+  "file": "SLOT/SLOT_04.TIM",
+  "jp": "ハズレ",
+  "en": "MISS",
+  "box": "gfx",
+  "notes": "Result plate beside -1, +1, 1UP and 2UP."
+ },
+ {
+  "id": "map_ok",
+  "file": "MAP/MAP_03.TIM",
+  "jp": "決定",
+  "en": "OK",
+  "box": "gfx",
+  "notes": "Stage map footer, after the circle icon and =."
+ },
+ {
+  "id": "map_save",
+  "file": "MAP/MAP_03.TIM",
+  "jp": "セーブ",
+  "en": "SAVE",
+  "box": "gfx",
+  "notes": "Footer, after SELECT =. Opens the window titled SAVE."
+ },
+ {
+  "id": "map_quit",
+  "file": "MAP/MAP_03.TIM",
+  "jp": "終了",
+  "en": "QUIT",
+  "box": "gfx",
+  "notes": "Footer, after START =. Opens the window titled QUIT."
+ },
+ {
+  "id": "map_slot",
+  "file": "MAP/MAP_01.TIM MAP/MAP_02.TIM",
+  "jp": "スロット",
+  "en": "SLOT",
+  "box": "gfx",
+  "notes": "Plate under the slot building, grey and coloured copies."
+ },
+ {
+  "id": "bonus",
+  "file": "ST_1/BONUS_S1.TIM .. ST_6/BONUS_S6.TIM",
+  "jp": "点",
+  "en": "PTS",
+  "box": "gfx",
+  "notes": "After 10000 on the bonus tag."
+ },
+ {
+  "id": "sign_rocks",
+  "file": "ST_1/YAMA_A.TIM",
+  "jp": "落石|注意！",
+  "en": "FALLING|ROCKS!",
+  "box": "gfx",
+  "notes": "Wooden sign on the stage 1 cliff."
+ },
+ {
+  "id": "sign_ahead",
+  "file": "ST_6/CRY_A.TIM",
+  "jp": "この先、",
+  "en": "AHEAD",
+  "box": "gfx",
+  "notes": "Vertical road sign, under an up arrow. The middle has been torn off; only !! is left below. Gag: the danger itself took the warning."
+ },
+ {
+  "id": "teaser_1",
+  "file": "TITLE/BG_2_T1.TIM TITLE/BG_2_T2.TIM",
+  "jp": "ただ今、|絶好調開発中！",
+  "en": "Development is|going great!",
+  "box": "gfx",
+  "notes": "Unused coming-soon picture."
+ },
+ {
+  "id": "teaser_2",
+  "file": "TITLE/BG_2_T1.TIM",
+  "jp": "乞う御期待",
+  "en": "STAY TUNED",
+  "box": "gfx",
+  "notes": "Tilted gold stamp."
+ },
+ {
+  "id": "teaser_3",
+  "file": "TITLE/BG_2_T1.TIM",
+  "jp": "２月中旬発売予定",
+  "en": "Due mid-February",
+  "box": "gfx",
+  "notes": ""
+ },
+ {
+  "id": "teaser_4",
+  "file": "TITLE/BG_2_T1.TIM TITLE/BG_2_T2.TIM",
+  "jp": "もうちょっと待っとって",
+  "en": "Hang on a li'l longer",
+  "box": "gfx",
+  "notes": "Folksy dialect."
+ }
+]
