@@ -2,7 +2,9 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release passed 2026-12-29. All phases complete. Version 1.0 is built locally and unpublished.
+- **Phase:** 9. Release passed 2026-12-29. All phases complete. Version 1.0 was published 2026-12-29:
+  https://github.com/mtlgames/hyper-crazy-climber-en/releases/tag/v1.0 (repo made public the same day; the downloaded
+  ZIP matches the local one).
 - **Done:** repo, emulator and tools wired; recon in `docs/re/` (47 fixed Shift-JIS strings in the EXE drawn with the
   BIOS font; the rest of the Japanese is in plain TIM images; no speech needing subtitles; no earlier patch).
   Debug tool: `tools/debug/warp.lua` + `scenes.tsv` reach 40 screens from a cold boot, and `--var STR=n` shows any of
@@ -37,7 +39,11 @@ Updated at the end of every session. Keep it to what the next session needs; his
   `release/hyper-crazy-climber_en_v1.0.zip` contains just the xdelta and README. Track 1 SHA-1
   `d3af99544b5964e054ddf8d468668bfc94b36276` (CRC32 E462CA9B). Boot `build/hyper-crazy-climber_en.cue`.
   A second cold boot from the copied retail cue passed after applying the ZIP's README command (`work/qa/zip-smoke`).
-- **Next:** no further phase. Keep the release local. Repeat the tour and reviews on changes as in `docs/re/debug.md`.
+  Human QA: the owner played one short session on the 1.0 build and filed no reports. It read 2 of the 47 strings, so
+  it adds little text coverage. For another session, pass `--play-arg=--hook=tools/debug/textlog.lua` to
+  `humanqa.py serve` so reports name the line on screen.
+- **Next:** no further phase. Handle player reports from GitHub issues. Repeat the tour and reviews on changes as in
+  `docs/re/debug.md`.
 - **Disk:** free space fluctuates on C:. `tools/check.py` runs suites one at a time below 4 GiB free.
 - **Not checked:** a full clear, two-controller play, keyboard input in the GUI and audio playback. The gates cover
   the surveyed text and scenes only. Main state 4 is unidentified.
