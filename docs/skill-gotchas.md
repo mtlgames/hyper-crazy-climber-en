@@ -17,3 +17,4 @@ One line each: the reference file it belongs in, then the fact.
 - platform-ps1.md: mkpsxiso "Cannot open or create output image file" during tests meant a full disk (2 GB free; each build test writes several disc images), not a bad build.
 - emulator-qa.md §Agent playtest: a warp can skip initialization of lives and hand controls even with a working pause button. Reach the map via New Game and warp from that state for playable starts.
 - pipeline.md §Release: qa_gate.py scope returns 0 even with scenes listed. Check stdout for scene rows (the count goes to stderr).
+- human-qa.md §The Orca tab: `serve --orca` opens the tab before `serve_forever()`, so the page and `orca tab create` wait on each other for up to 30 s after "human QA tab at ..." prints. Wait for HTTP 200 before calling it ready; the ConnectionAbortedError tracebacks from that window are harmless.

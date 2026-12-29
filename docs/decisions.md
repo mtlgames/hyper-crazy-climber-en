@@ -23,3 +23,9 @@ Release defaults selected under D6 for the unattended run on 2026-12-29:
 | D8 | Small bonus plate | Use `10000 PTS` under D4. The full word exceeds the 48-pixel plate. |
 | D9 | Existing English | Keep the original closing thanks, like the original English job titles. Both discs show the same artwork. The sound test uses “○ button plays a track.” to match the card controls. |
 | D10 | Staff readings | Follow D2 where no confirmed reading is available. Document uncertain readings so corrections can be made. |
+
+The owner's ruling after playing the build:
+
+| # | Date | Question | Decision and reason |
+|---|---|---|---|
+| D11 | 2026-12-29 | Publish 1.0? | Yes. The owner ran one human QA session on the 1.0 build, filed no reports, said "all good" and asked to publish. D8 and D10 had been pointed out beforehand and drew no objection. |

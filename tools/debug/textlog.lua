@@ -9,5 +9,7 @@ L.on_exec(0x800B16B0, function()
   if not seen[s] then
     seen[s] = true
     L.log(string.format("TEXT %08X", s))
+  elseif L.text then
+    L.text(s)  -- humanqa.py play: a line shown again must still be named in the report
   end
 end)
